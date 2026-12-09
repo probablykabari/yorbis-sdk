@@ -159,6 +159,8 @@ src/v1/
   - Fields that are already camelCase keep their names.
   - Merchant fields drop the `fld_` / `col_` prefix, then become camelCase (`fld_dba_name` → `dbaName`, `col_owners` → `owners`).
   - Opaque provider objects (schema `type: object` with no `properties`) pass through unchanged as `Record<string, unknown>`. The SDK does not rename keys that the schema does not declare.
+- **Required fields:** the OpenAPI schema is the contract. A response field is required only when the schema lists it under `required`. Every other field is optional, even when every example includes it. Enums stay strict, as the schema declares them. Changes to either belong to the API author.
+  - Exception: the envelope `data` field. A success envelope without `data` returns a `parse` error, even where the schema does not list `data` under `required`. A success response with no payload has nothing to return, and an optional `data` would make every envelope method return `T | undefined`.
 - **Per-call options:** `userGuid` (the `X-User-Guid` header) is a per-call option, because one server acts for many end users.
 - **Classes:** none. Namespaces are plain objects of functions that close over one shared transport.
 

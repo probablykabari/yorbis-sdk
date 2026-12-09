@@ -127,6 +127,19 @@ Capabilities that `core/` lacks for this phase. Each entry stops the phase until
 
 Local helpers in this phase that look shared with other tags. Phase 09 reads this list.
 
+- `renameKeys(value, table)` in `merchants.schemas.ts`: renames camelCase keys to wire keys from a `Record<keyof T, string>` table and drops `undefined` values. Any tag with a request mapper can use it.
+- `applicationPath` / `gatewayPath` / `bearer` closures in `merchants.ts`: build an `encodeURIComponent`-escaped path and the `{ kind: "hmac", userGuid, accessToken }` auth object. Other bearer tags (payments) likely repeat the `bearer` mapping.
+
 ### Assumptions and API notes
 
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
+
+- `MerchantApplicationData`, `MerchantDocumentUploadData`, `MerchantConsentData`, the `fields[]` items and the Apple Pay `data` declare no `required` properties. Per the README rule (a response field is required only when the schema lists it under `required`), the SDK types every response field of these as optional, so callers must check for `undefined` (e.g. `application.id`). Only `TransactionSecurityKeyData` declares required fields (`gatewayId`, `transactionSecurityKey`). No response schema in this tag declares an enum.
+- No `ApiResponse*` envelope in this tag lists `data` under `required`. `core/envelope.ts` passes `data` to the method's schema as-is, so a success response without `data` fails with a `parse` error instead of resolving to `undefined`. Decision (option A): this is a recorded exception to the required-fields rule (README, Decisions). A success envelope without `data` stays a `parse` error, and `core/envelope.ts` does not change.
+- `MerchantApplicationData.fields[].value` is typed `string` in the schema, although some request fields are numbers (`fld_years_in_business`, `fld_monthly_volume`, …). If the API echoes them as JSON numbers, parsing fails with a `parse` error. Unverified.
+- `MerchantApplicationData.status` is a free `string` in the schema, not an enum. Operation descriptions mention `draft`, `submitted` and `underwriter_requested_information`. The SDK keeps `string`.
+- `uploadDocument` has no `security` override in the schema, so it uses HMAC only, unlike the other `/api/applications/{id}/…` writes (`info`, `submit`), which need a bearer token. This looks inconsistent, but the SDK follows the schema.
+- The "No inline examples" note in this phase file is wrong for one operation: `ApiResponseMerchantApplicationInfo.data` (`addInfo`) has an `example` (`{ applicationId, note }`), and `applicationInfoResponse` copies it. The other responses have no example, so their fixtures come from per-property `example` values. The `fields` and `collections` entries of `merchantApplicationResponse` are invented, because the schema gives no example for them; in particular, the `col_owners` nesting inside the `collections` array is a guess at the response shape.
+- `addInfo` data is declared as an untyped `object` ("Raw processor response confirmation"), so the SDK returns it as `Record<string, unknown>` without renaming keys.
+- `downloadAgreement` declares both `application/octet-stream` and `application/pdf` responses. The SDK returns the bytes as `ArrayBuffer` for either.
+- Path params are escaped with `encodeURIComponent`, and the escaped path is what is signed.

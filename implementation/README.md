@@ -83,17 +83,53 @@ One namespace per schema tag:
 - A phase branch MUST change only the files that belong to its tag (see "File ownership"), so the 8 branches merge without conflicts.
 - Merge the branches in any order. Phase 09 starts after all 8 are merged.
 
+### Worktree setup (herdr-app)
+
+Every phase worktree MUST also open as a space in herdr-app (`herdr-app` / `hc`, not the `herdr` TUI), so the user can see and manage it. For each phase 01–08, run these two commands from the main checkout:
+
+1. Create the worktree with worktrunk. The `pre-start` hook in `.config/wt.toml` runs `pnpm install`.
+   ```bash
+   wt switch --create phase-01-beneficiaries --no-cd --format json
+   ```
+   Read the worktree path from the JSON output.
+2. Open a herdr-app space in that folder, with the phase agent as its first tab:
+   ```bash
+   herdr-app do space.new --name "01 beneficiaries" --folder <worktree_path> --tab "phase 01" --argv '["claude"]' --task "Implement implementation/01-beneficiaries.md. Follow implementation/README.md." --focus false
+   ```
+   `--focus false` keeps the user's current space shown. Run `herdr-app ls` afterwards to confirm the space exists.
+
+Branch names and space names:
+
+| Phase | Branch | Space name |
+|---|---|---|
+| 01 | `phase-01-beneficiaries` | `01 beneficiaries` |
+| 02 | `phase-02-transactions` | `02 transactions` |
+| 03 | `phase-03-virtual-accounts` | `03 virtual-accounts` |
+| 04 | `phase-04-card-payments` | `04 card-payments` |
+| 05 | `phase-05-onboarding` | `05 onboarding` |
+| 06 | `phase-06-webhooks` | `06 webhooks` |
+| 07 | `phase-07-merchants` | `07 merchants` |
+| 08 | `phase-08-payments` | `08 payments` |
+
+- Do not use the `herdr` TUI commands (`herdr worktree ...`). They open in the TUI session, not in herdr-app.
+- Do not use the herdr-app "New worktree" dialog. It skips the worktrunk `pre-start` hook, so the new worktree has no `node_modules`.
+- After a branch is merged, remove the worktree with `wt remove`. Close its herdr-app space only when the user asks: closing a space ends its terminals.
+
 ## File ownership
 
 | Owner | Files |
 |---|---|
 | Phase 00 | `src/v1/core/*`, `src/v1/client.ts`, `src/v1/index.ts`, `package.json`, the stub `src/v1/resources/<tag>.ts` for all 8 tags |
-| Phase 01–08 | `src/v1/resources/<tag>.ts`, `<tag>.schemas.ts`, `<tag>.test.ts`, `__fixtures__/<tag>.ts` for its own tag only |
+| Phase 01–08 | `src/v1/resources/<tag>.ts`, `<tag>.schemas.ts`, `<tag>.test.ts`, `__fixtures__/<tag>.ts` for its own tag only, plus the "Findings" section of its own phase file |
 | Phase 09 | Any file, to extract shared helpers |
 
 Phases 01–08 MUST NOT edit `core/`, `client.ts`, `index.ts`, `package.json`, or another tag's files. When a phase needs a helper that looks shared (for example, a snake_case → camelCase mapper), it writes a local, non-exported copy in its own `<tag>.schemas.ts`. Duplication across phases is expected. Phase 09 removes it.
 
-If a phase finds that `core/` is missing a capability it needs, it stops and reports this. It does not patch `core/` on its branch.
+`<tag>` is the kebab-case namespace name: `beneficiaries`, `transactions`, `virtual-accounts`, `card-payments`, `onboarding`, `webhooks`, `merchants`, `payments`.
+
+If a phase finds that `core/` is missing a capability it needs, it records the gap under "Findings → Core gaps" in its own phase file and stops. It does not patch `core/` on its branch.
+
+Phases 01–08 MUST NOT edit this README. Every note, gap, shared-helper candidate, or assumption goes in the "Findings" section of the phase's own file. Phase 09 and phase 10 read those sections after the merge.
 
 ## Layout
 
@@ -164,7 +200,7 @@ Phases 01–08 each follow these steps in order:
 
 ## Unverified assumptions
 
-The implementer MUST keep these visible and report them in phase 10:
+Phase 10 reports these, plus every "Findings → Assumptions and API notes" entry from phases 01–08:
 
 1. The docs do not say whether the signed `PATH` includes the query string. The SDK signs the path without the query string.
 2. The docs do not say how a multipart body is hashed. The SDK hashes the serialized multipart bytes that it sends.

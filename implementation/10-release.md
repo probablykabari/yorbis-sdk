@@ -74,6 +74,7 @@ When this phase is done, list these unverified assumptions:
 1. The signed `PATH` excludes the query string. This affects `cardPayments.listIntents`.
 2. Multipart signing hashes the serialized multipart bytes. This affects `merchants.uploadDocument`.
 3. The source of the bearer `accessToken` for the 7 merchant endpoints is not documented.
+4. Every entry under "Findings → Assumptions and API notes" in phase files 01–08.
 
 ## Done when
 

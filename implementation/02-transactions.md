@@ -87,3 +87,19 @@ Document every method and type. Name the units: `totalBalance` and `balance` are
 
 - `yorbis.transactions` methods are implemented, and every public type is exported from the tag's `<tag>.ts`. No file outside this phase's ownership (see README) is changed.
 - `pnpm test --run` and `pnpm typecheck` pass.
+
+## Findings
+
+The implementer of this phase writes here, and only here. Do not write findings to the README or to another phase file. Leave a subsection empty when there is nothing to record.
+
+### Core gaps
+
+Capabilities that `core/` lacks for this phase. Each entry stops the phase until phase 00 is fixed on main.
+
+### Shared-helper candidates
+
+Local helpers in this phase that look shared with other tags. Phase 09 reads this list.
+
+### Assumptions and API notes
+
+Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.

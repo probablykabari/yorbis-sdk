@@ -6,7 +6,7 @@ Phases 01–08 ran in parallel worktrees and could not share helpers, so duplica
 
 ## Step 1 — Survey (subagent)
 
-Launch an `Explore` subagent over `src/v1/resources/`. It reports patterns that appear in **two or more** resource files, with file paths and line ranges. It changes nothing. Patterns to look for:
+Launch an `Explore` subagent over `src/v1/resources/`. Brief it with the "Findings → Shared-helper candidates" entries from phase files 01–08 as a starting list. It reports patterns that appear in **two or more** resource files, with file paths and line ranges. It changes nothing. Patterns to look for:
 
 - Field-mapping helpers: snake_case → camelCase, the merchant `fld_` / `col_` prefix stripping, and request mappers back to wire names.
 - Repeated zod/mini schemas: the shared nested shapes, such as:

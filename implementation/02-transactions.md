@@ -100,6 +100,21 @@ Capabilities that `core/` lacks for this phase. Each entry stops the phase until
 
 Local helpers in this phase that look shared with other tags. Phase 09 reads this list.
 
+- `Opaque = z.record(z.string(), z.unknown())` in `transactions.schemas.ts`, for schema `type: object` with no `properties`.
+- `Chain = z.enum(["ETHEREUM", "POLYGON"])`. The same enum may appear in Virtual Accounts or Beneficiaries.
+
 ### Assumptions and API notes
 
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
+
+- No response schema in this tag declares `required`, so every response field is optional, at every nesting level (README rule: a response field is required only when the schema lists it under `required`). Enums stay strict: an unknown `chain` or `transaction_type` value gives a `parse` error. The schema marks `stablecoin`, `fiat` and `TransactionListItem.description` as nullable, so they are also nullable.
+- When a field is missing on the wire, the camelCase transform of `submit` and `list` still sets its key, with the value `undefined`.
+- `SubmitTransactionRequest.destination` and `.source` are typed objects in the schema (`{ walletAddress, currency, accountId }` and `{ amount, currency, chain }`), not opaque. The SDK types them with optional fields. Their wire names are already camelCase, so `submit` sends `params` unchanged.
+- `submit` response `data.payment_type` is a plain `string` in the schema, not the `OFFRAMP | CRYPTO_TRANSFER` enum of the request. The SDK keeps `string`.
+- The `submit` example has the same value in `provider_transaction_id` and `transfer_id`. The docs do not say whether they always match.
+- `transfer_id` presence for `CRYPTO_TRANSFER` is not documented. The only `submit` example is `OFFRAMP`.
+- `acceptOfframpQuote` response schema is `type: object` with no properties ("Provider confirmation object"). The SDK types it as optional `transferType: string` and `transferDetails: object`, taken from the example only.
+- Get Wallet Balance: in both examples, one of `stablecoin` and `fiat` is `null` and the other holds the balances. The schema says only that the shape differs by wallet type and that both fields are nullable. The SDK docs do not state that the other field is `null`.
+- `acceptOfframpQuote` URL-encodes `transferId` into the path. The signed path is the encoded path.
+- `WalletBalance.timestamp` is `int64` in the schema. The example value (`1717200000000`) is epoch milliseconds.
+- The Get Wallet Balance endpoint returns a raw object, not the `{ success, data }` envelope that the other 4 endpoints use.

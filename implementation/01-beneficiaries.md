@@ -73,6 +73,14 @@ Capabilities that `core/` lacks for this phase. Each entry stops the phase until
 
 Local helpers in this phase that look shared with other tags. Phase 09 reads this list.
 
+- Every method repeats `auth: { kind: "hmac", userGuid: options.userGuid }`. Other tags will repeat it too.
+
 ### Assumptions and API notes
 
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
+
+- `BeneficiaryResponse`, `BeneficiaryListItem`, `CurrencyPairsResponse`, and the currency pair item declare no `required` fields. Per the README rule, every response field is optional, including `currencyPairs`.
+- The request example for `createBeneficiary` sends `beneficiaryType: "Individual"`, but the schema enum is `"INDIVIDUAL" | "BUSINESS"`. The SDK types the field from the enum. The value that the API accepts is unverified.
+- `BeneficiaryResponse.beneficiaryGuid` and `BeneficiaryListItem.beneficiary_id` have `format: uuid`, but the examples hold `"bene-guid-uuid"`. The SDK does not validate the UUID format.
+- `createdAt` / `created_at` have `format: date-time`, but the examples have no time zone (`2026-06-01T10:00:00`). The SDK keeps them as strings and does not validate the format.
+- `status` is validated against `"ACTIVE" | "INACTIVE"`. Any other value returns a `parse` error.

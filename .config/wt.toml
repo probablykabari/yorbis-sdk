@@ -1,0 +1,3 @@
+[pre-start]
+# Blocking so dependencies exist before anything runs in the new worktree; append-only because hooks have no TTY.
+install = "pnpm install --reporter=append-only"

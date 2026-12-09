@@ -127,6 +127,18 @@ Capabilities that `core/` lacks for this phase. Each entry stops the phase until
 
 Local helpers in this phase that look shared with other tags. Phase 09 reads this list.
 
+- `auth(options)` in `payments.ts` builds `{ kind: "hmac", userGuid }` from `RequestOptions`. Every HMAC resource needs the same thing.
+- `OpaqueReportSchema` (`z.record(z.string(), z.unknown())`) in `payments.schemas.ts` is the pass-through schema for untyped `data` objects.
+- `toProcessPaymentWire` / `toVoidPaymentWire` are hand-written camelCase → snake_case mappers. A generic key mapper could replace them.
+
 ### Assumptions and API notes
 
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
+
+- No response schema in this tag lists any property under `required`. This includes the nested `data` object of `ApiResponseTransactionReport` and its `transactions` items. Under the README rule (a response field is required only when the schema lists it under `required`), every response field is optional. The public types `PaymentCharge`, `PaymentDetails`, `PaymentAction`, `TransactionReport` and `TransactionReportRecord` have only optional fields. This differs from the spec's "`total: number`", which the schema does not back.
+- `PaymentCharge.status` and `PaymentAction.status` / `actionType` are parsed as strict enums. A value outside the schema enum makes the call fail with a `parse` error.
+- `PaymentDetails.status` and `actionType` have no enum in the schema. The SDK types them as `string`.
+- `void` and `refund` declare `requestBody.required: false`. The SDK always sends a JSON body; `{}` when no field is set.
+- `UnifiedPaymentActionResponse` is shared by void and refund, and its `action_type` example is `"void"`. The refund fixture uses `"refund"`; its other values come from the shared schema examples (including `response_text: "Transaction voided successfully"`).
+- The billing and commission report `data` fixtures are `{}` because the schema declares no properties.
+- `paymentId` is URL-encoded with `encodeURIComponent` in the path. The signed path uses the same encoded string.

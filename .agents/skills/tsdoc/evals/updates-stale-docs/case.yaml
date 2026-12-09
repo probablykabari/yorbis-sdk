@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: updates-stale-docs
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  createRefund takes (baseUrl, options) and its TSDoc is rewritten in the same change:
+  no JSDoc braces types, @param names match the new signature, the options fields are
+  documented on an options type with @defaultValue for reason, @returns describes the
+  resolved Refund, and @throws covers RefundAmountError and YorbisApiError.
+  RefundAmountError is documented and has a release tag. The Refund interface's
+  properties are documented.

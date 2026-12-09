@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: documents-config-types
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Every exported type in src/types.ts gets a summary and one release tag. Every property
+  of ClientOptions and Order has its own comment; the optional ClientOptions properties
+  carry @defaultValue (30000, 2, production). amount states cents; createdAt states
+  ISO 8601 UTC and server-assigned. Each OrderStatus member has a comment. The two
+  YorbisEnvironment values are explained in @remarks. Page<T> has @typeParam T.
+  YorbisApiError explains when it is thrown and documents status and body.

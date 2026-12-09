@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: documents-client-class
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  src/client.ts gets TSDoc on the YorbisClient class, its constructor, baseUrl and the
+  three public methods. Each method documents every parameter, what the promise resolves
+  to (no @returns on cancelOrder), and @throws for YorbisApiError and YorbisNetworkError.
+  The constructor documents the TypeError. The class has exactly one release tag. The
+  private #request, toQuery and BASE_URLS get no TSDoc. No runtime code changes.

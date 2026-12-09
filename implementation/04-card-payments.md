@@ -91,6 +91,12 @@ Capabilities that `core/` lacks for this phase. Each entry stops the phase until
 
 Local helpers in this phase that look shared with other tags. Phase 09 reads this list.
 
+- None. The phase maps fields by hand in `card-payments.schemas.ts`; it has no generic snake_case → camelCase helper.
+
 ### Assumptions and API notes
 
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
+
+- `PaymentIntentResponse`, `ListPaymentIntentsResponse` and `PaymentMethodResponse` declare no `required` list, at the top level or in nested objects. Every response field in this tag is optional (README rule: a response field is required only when the schema lists it under `required`). The spec tables above list fields without `?`; the schema overrides them.
+- `status`, `type` and `account_type` parse as strict enums. A value the schema does not list (for example, a new intent status) is a parse error.
+- `createIntent` omits `payment_method_id` and `confirm` from the JSON body when the caller does not set them (`JSON.stringify` drops `undefined`).

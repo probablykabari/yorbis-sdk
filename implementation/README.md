@@ -176,13 +176,13 @@ src/v1/
 Phases 01–08 each follow these steps in order:
 
 1. **Implement.** The main agent of the worktree writes `<tag>.schemas.ts` and replaces the stub in `<tag>.ts`. It copies the example JSON into `__fixtures__/<tag>.ts`. The namespace is already wired into `client.ts` and `index.ts` by phase 00.
-2. **Test (subagent).** Launch a `general-purpose` subagent. Brief it with the phase file, this README, and `.agents/skills/vitest/SKILL.md`. It writes `<tag>.test.ts`:
+2. **Test (subagent).** Launch a `general-purpose` subagent with `model: "sonnet"`. Brief it with the phase file, this README, and `.agents/skills/vitest/SKILL.md`. It writes `<tag>.test.ts`:
    - One `describe` per SDK method.
    - Mock the 200 response with the fixture through `server.use(http.<method>(yorbisApi("<path without /api>"), resolver))` from `src/test-helpers/server.ts`.
    - Assert `result.ok === true` and that `result.value` deep-equals the expected camelCase object. Write the expected object out by hand in the test; do not derive it with the code under test.
    - For methods with a body, path params, or query params: capture the request in the resolver and assert the wire JSON, the path params, and the query string.
    - No per-endpoint error tests.
-3. **Document (subagent).** Launch a `general-purpose` subagent. Tell it to follow `.agents/skills/tsdoc/SKILL.md` for every exported symbol of the phase. Each method MUST link its endpoint doc:
+3. **Document (subagent).** Launch a `general-purpose` subagent with `model: "sonnet"`. Tell it to follow `.agents/skills/tsdoc/SKILL.md` for every exported symbol of the phase. Each method MUST link its endpoint doc:
    ```ts
    /**
     * Creates a beneficiary for the user.

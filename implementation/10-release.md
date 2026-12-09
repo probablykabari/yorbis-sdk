@@ -62,7 +62,7 @@ Tick each row when the method exists, has a test, and has an `@see` doc link.
 
 ## Final docs pass (tsdoc subagent)
 
-Run one tsdoc subagent over all of `src/v1`, using the checklist at the end of `.agents/skills/tsdoc/SKILL.md`. The subagent checks:
+Run one tsdoc subagent (`general-purpose`, `model: "sonnet"`) over all of `src/v1`, using the checklist at the end of `.agents/skills/tsdoc/SKILL.md`. The subagent checks:
 - that every public export has exactly one release tag (`@public`);
 - that no `{@link}` target is broken;
 - that every method has an `@see` endpoint link.

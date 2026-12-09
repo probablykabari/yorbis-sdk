@@ -36,7 +36,7 @@ Write the decisions as a short list at the end of this file (pattern → extract
 
 ## Step 4 — Docs (tsdoc subagent)
 
-Launch a tsdoc subagent over the files that changed. It checks that:
+Launch a tsdoc subagent (`general-purpose`, `model: "sonnet"`) over the files that changed. It checks that:
 - `{@link}` targets still resolve after the moves;
 - moved public types keep their doc comments;
 - the new internal helpers have no TSDoc unless their usage is unclear from the types, per the skill rules.

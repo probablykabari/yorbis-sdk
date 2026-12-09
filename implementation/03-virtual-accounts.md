@@ -67,3 +67,14 @@ Local helpers in this phase that look shared with other tags. Phase 09 reads thi
 ### Assumptions and API notes
 
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
+
+- The wire names of this tag are already camelCase, so `virtual-accounts.schemas.ts` has no casing mapper.
+- Public types are hand-written in `virtual-accounts.ts`, so every property can carry TSDoc. Each schema checks its type with `satisfies z.ZodMiniType<T>`. Phase 09 SHOULD choose one pattern for all tags.
+- No response schema in this tag declares `required`. Per the README rule, every response field is optional, at every level, even when every example includes it. This also applies to the inline `create` data (`accountInfo`) and to `count`, `data`, `records` and `nextCursor`. `status` stays the strict enum `"activated" | "deactivated"` when present.
+- `depositInstructions.beneficiary` is an object `{ name, address }` in the schema, not a string.
+- The `create` response schema is an untyped object, and its description ("Provider virtual account details") does not match the example. The example wraps the data in `{ accountInfo }`. The SDK follows the example.
+- `source.currency` and `destination.currency` come back in lowercase (`"usd"`, `"usdc"`), but the request takes uppercase (`"USD"`, `"USDC"`). The SDK does not change case.
+- `destination.chain` is a plain string in the response schema, not the `"ETHEREUM" | "POLYGON"` enum of the request.
+- The list envelopes contain `details` and `timestamp`, which the core envelope schema ignores.
+- `nextCursor` is returned by both list operations, but neither declares a cursor parameter. The list example sets `nextCursor` to a timestamp (`"2026-05-13T11:13:20.984Z"`) while `count` is 2 and `data` has one item. Pagination behavior is unknown.
+- The `listOnramps` example has empty `records`. The record shape is unknown, so the records pass through as `Record<string, unknown>`.

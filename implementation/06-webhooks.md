@@ -68,6 +68,15 @@ Capabilities that `core/` lacks for this phase. Each entry stops the phase until
 
 Local helpers in this phase that look shared with other tags. Phase 09 reads this list.
 
+- `WebhookRequestOptions` (`{ webhookApiKey: string }`) is defined in `webhooks.ts`. It sits next to `RequestOptions` and `BearerRequestOptions` in `core/transport.ts` conceptually; phase 09 MAY move it there.
+
 ### Assumptions and API notes
 
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
+
+- `WebhookRegisterResponse` declares no `required` list. All six fields of `WebhookRegistration` (`webhookId`, `endpointUrl`, `eventTypes`, `status`, `createdAt`, `updatedAt`) are optional, although the example has all of them. `status` stays a strict `"ACTIVE" | "INACTIVE"` enum: a new status value fails with a `parse` error.
+- `WebhookRegistration.eventTypes` is typed `string[]`, not `WebhookEventType[]`, so that event types added by the API before the SDK still parse.
+- The request `eventTypes` is documented as a "non-empty list", but the schema has no `minItems`. The SDK does not enforce non-empty; the API rejects an empty list (unverified).
+- `endpointUrl` has `maxLength: 2048` and is described as HTTPS. The SDK does not validate it.
+- The operation description says outgoing payloads are signed with HMAC-SHA256 in `X-Yorbis-Signature`, but the schema defines no payload shapes and no signing scheme. The SDK does not add webhook verification.
+- The `Authorization` header example uses `yrb_live_webhook_key_…`. The docs do not say whether the sandbox has a separate webhook key.

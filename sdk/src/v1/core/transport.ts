@@ -22,6 +22,10 @@ export type YorbisConfig = {
    * @remarks
    * Each request carries an HMAC-SHA256 signature over the HTTP method, the
    * path, the `X-Timestamp` header and the SHA-256 hash of the body.
+   *
+   * The signed path is URL-encoded and excludes the query string. For a multipart
+   * body, the hash covers the multipart bytes that are sent. The Yorbis docs do
+   * not specify these two cases.
    */
   apiSecret: string;
   /**

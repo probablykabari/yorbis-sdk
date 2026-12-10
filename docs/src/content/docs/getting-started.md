@@ -77,4 +77,4 @@ const retry = await yorbis.beneficiaries.list({
 });
 ```
 
-See the [API reference](/yorbis-sdk/api/readme/) for every method and type.
+See [How the SDK behaves](/yorbis-sdk/behavior/) for `null` fields, strict enums and signing rules, and the [API reference](/yorbis-sdk/api/readme/) for every method and type.

@@ -33,7 +33,7 @@ export type OnboardingAddress = {
  * @public
  */
 export type KycDocument = {
-  /** Document category. */
+  /** Document category. The API examples use both `"identity"` and `"IDENTITY"`; the SDK sends the value unchanged. */
   category: string;
   /** Document type. */
   type: string;
@@ -51,7 +51,7 @@ export type KycDocument = {
   description?: string;
   /** Base64-encoded file content or file URL. Passed through unchanged. */
   file: string;
-  /** File extension, for example `pdf`, `png` or `jpg`. */
+  /** File extension, for example `pdf`, `png` or `jpg`. At most 10 characters; the SDK does not check the length. */
   fileExtension: string;
   /** Ultimate Beneficial Owner ID, for business onboarding. */
   uboId?: string;
@@ -278,7 +278,10 @@ export type InitializeOnboardingParams =
  * @public
  */
 export type OnboardingInitialization = {
-  /** The request identifier the API reports. `null` when the API omits it. */
+  /**
+   * The request identifier the API reports in the response body. `null` when the API omits it.
+   * To retry the call, use `result.requestId` instead: the `X-Request-Id` the SDK sent.
+   */
   requestId: string | null;
   /** Onboarding provider used, for example `HIFI`. `null` when the API omits it. */
   provider: string | null;
@@ -286,7 +289,7 @@ export type OnboardingInitialization = {
   onboardingType: string | null;
   /** Yorbis-local user GUID. Store it and pass it as `userGuid` to later KYC calls. `null` when the API omits it. */
   localUserGuid: string | null;
-  /** Yorbis-local company GUID. `null` when the API omits it. */
+  /** Yorbis-local company GUID. `null` when the API omits it. The Yorbis docs do not say whether it is set for `INDIVIDUAL` onboarding. */
   localCompanyGuid: string | null;
   /** Current onboarding status. `null` when the API omits it. */
   status: string | null;
@@ -364,9 +367,9 @@ export type UpdateKycDocumentParams = {
   userGuid: string;
   /** The HiFi document ID to update. */
   hifiDocumentId: string;
-  /** Base64-encoded file content. Passed through unchanged. */
+  /** Base64-encoded file content, either raw or as a `data:` URL such as `data:image/png;base64,...`. Passed through unchanged. */
   file: string;
-  /** File extension, for example `pdf`, `png` or `jpg`. */
+  /** File extension, for example `pdf`, `png` or `jpg`. At most 10 characters; the SDK does not check the length. */
   fileExtension: string;
   /** Country that issued the document. */
   issuedCountry?: string;
@@ -419,7 +422,7 @@ export function onboarding(request: Transport) {
      * calls such as `getKycStatus` and `updateKycDocument`. When only the HiFi
      * acceptance step fails, retry with the same `options.requestId` to resume
      * the flow; the result carries the `requestId` that was sent, also on
-     * failure. Never throws for API, network or parse failures.
+     * failure. Use `result.requestId` for the retry, not `result.value.requestId`. Never throws for API, network or parse failures.
      *
      * @param params - The onboarding type and the user, and for a business the business profile.
      * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header and an optional `requestId` sent as `X-Request-Id`. A UUID is generated when `requestId` is not set.

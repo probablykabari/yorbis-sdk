@@ -310,13 +310,19 @@ export function toWireApplication(params: MerchantApplicationParams) {
 export type MerchantApplicationField = {
   /** The wire name of the field, such as `fld_dba_name`. Received as `id`. */
   id: string | null;
-  /** The value of the field. Received as `value`. */
+  /**
+   * The value of the field. Received as `value`. The API schema types it as a string,
+   * so a numeric value in the response is a `parse` error.
+   */
   value: string | null;
 };
 
 /**
  * A merchant onboarding application as returned by {@link createYorbis | yorbis}`.merchants.create`,
  * `get` and `submit`.
+ *
+ * @remarks
+ * Fields the API omits are `null`.
  *
  * @public
  */
@@ -325,7 +331,7 @@ export type MerchantApplication = {
   id: string | null;
   /** The ID of the processing package, such as `pkg_merrick_tsys`. Received as `package_id`. */
   packageId: string | null;
-  /** The application status, such as `draft` or `submitted`. Received as `status`. */
+  /** The application status, such as `draft`, `submitted` or `underwriter_requested_information`. Received as `status`. */
   status: string | null;
   /** The application's fields, passed through as received. Received as `fields`. */
   fields: MerchantApplicationField[] | null;

@@ -144,6 +144,9 @@ export function cardPayments(request: Transport) {
     /**
      * Lists payment intents one page at a time.
      *
+     * @remarks
+     * The query string is not part of the request signature.
+     *
      * @param params - Paging parameters. Unset fields are omitted from the request.
      * @param options - The user the request acts for.
      * @returns Resolves to a {@link RequestResult} holding a {@link PaymentIntentList} or a {@link YorbisError}. Never throws.

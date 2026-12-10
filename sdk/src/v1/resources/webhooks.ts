@@ -37,9 +37,9 @@ export type WebhookEventType = z.infer<typeof WebhookEventTypeSchema>;
  * @public
  */
 export type RegisterWebhookParams = {
-  /** The HTTPS URL that Yorbis sends webhook events to. */
+  /** The HTTPS URL that Yorbis sends webhook events to, at most 2048 characters. The SDK does not check the scheme or length. */
   endpointUrl: string;
-  /** The event types the endpoint subscribes to. */
+  /** The event types the endpoint subscribes to. Must not be empty; the SDK does not check this. */
   eventTypes: WebhookEventType[];
 };
 
@@ -81,6 +81,9 @@ export function webhooks(request: Transport) {
      * This endpoint does not use HMAC signing. It authenticates with the separate webhook
      * API key that Yorbis provisions, sent as `Authorization: Bearer <webhookApiKey>`, and
      * sends no `X-User-Guid`. Makes one `POST /api/v1/unified/webhooks/register` request.
+     *
+     * The SDK does not verify incoming webhook payloads. Yorbis signs them with
+     * HMAC-SHA256 in the `X-Yorbis-Signature` header, but does not document the scheme.
      *
      * @param params - The endpoint URL and event types to subscribe to.
      * @param options - The webhook API key for this request.

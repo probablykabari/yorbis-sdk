@@ -38,7 +38,9 @@ export type PaymentType = "OFFRAMP" | "CRYPTO_TRANSFER";
  * @remarks
  * The shape depends on the wallet type. Stablecoin wallets return balances
  * grouped by chain in `stablecoin`, and fiat wallets return balances grouped
- * by currency in `fiat`.
+ * by currency in `fiat`. The other field is `null`.
+ *
+ * Fields the API omits are `null`.
  *
  * @public
  */
@@ -156,6 +158,11 @@ export type SubmitTransactionParams = {
 /**
  * A submitted stablecoin payment, as returned by {@link createYorbis | yorbis}`.transactions.submit`.
  *
+ * @remarks
+ * Fields the API omits are `null`. `providerTransactionId` and `transferId` can
+ * hold the same value. The Yorbis docs do not say whether `transferId` is set
+ * for `"CRYPTO_TRANSFER"` payments.
+ *
  * @public
  */
 export type SubmittedTransaction = {
@@ -179,6 +186,10 @@ export type SubmittedTransaction = {
  * The provider's confirmation of an accepted offramp quote, as returned by
  * {@link createYorbis | yorbis}`.transactions.acceptOfframpQuote`.
  *
+ * @remarks
+ * The API schema does not declare these fields. The SDK reads them from the API
+ * example, so either can be `null`.
+ *
  * @public
  */
 export type AcceptedOfframpQuote = {
@@ -190,6 +201,9 @@ export type AcceptedOfframpQuote = {
 
 /**
  * A transaction in the history returned by {@link createYorbis | yorbis}`.transactions.list`.
+ *
+ * @remarks
+ * Fields the API omits are `null`.
  *
  * @public
  */
@@ -304,7 +318,7 @@ export function transactions(request: Transport) {
      * Accepts an open offramp quote and completes the payment.
      *
      * @remarks
-     * Sends no request body.
+     * Sends no request body. The transfer ID is URL-encoded before it is placed in the request path.
      *
      * @param transferId - The `transferId` from the {@link SubmittedTransaction} returned by `submit`.
      * @param options - Request options, including the user to act for.

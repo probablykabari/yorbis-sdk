@@ -87,6 +87,8 @@ export type CreateBeneficiaryParams = {
  * - `"ACTIVE"` — the beneficiary is active.
  * - `"INACTIVE"` — the beneficiary is inactive.
  *
+ * Any other `status` value is a `parse` error. Fields the API omits are `null`.
+ *
  * @public
  */
 export type Beneficiary = {
@@ -111,6 +113,9 @@ export type Beneficiary = {
 /**
  * A beneficiary as returned by {@link createYorbis | yorbis}`.beneficiaries.list`.
  *
+ * @remarks
+ * Fields the API omits are `null`.
+ *
  * @public
  */
 export type BeneficiaryListItem = {
@@ -129,6 +134,9 @@ export type BeneficiaryListItem = {
 /**
  * A supported source and destination currency combination, as returned by
  * {@link createYorbis | yorbis}`.beneficiaries.listCurrencyPairs`.
+ *
+ * @remarks
+ * Fields the API omits are `null`.
  *
  * @public
  */

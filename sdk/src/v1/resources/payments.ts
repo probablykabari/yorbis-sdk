@@ -149,7 +149,8 @@ export function payments(request: Transport) {
      * @remarks
      * Applies to unsettled payments only; use `refund` for settled payments. Releases the
      * cardholder authorization hold with zero processing fees. Makes one
-     * `POST /api/merchant/payments/{paymentId}/void` request.
+     * `POST /api/merchant/payments/{paymentId}/void` request. Sends `{}` as the body
+     * when no field is set.
      *
      * @param paymentId - The ID of the payment to void.
      * @param params - The void reason and notes.
@@ -172,7 +173,8 @@ export function payments(request: Transport) {
      * @remarks
      * Applies to settled payments only; use `void` for unsettled payments. Omitting
      * `amount` refunds the full remaining refundable balance. Makes one
-     * `POST /api/merchant/payments/{paymentId}/refund` request.
+     * `POST /api/merchant/payments/{paymentId}/refund` request. Sends `{}` as the body
+     * when no field is set.
      *
      * @param paymentId - The ID of the payment to refund.
      * @param params - The refund amount and reason.

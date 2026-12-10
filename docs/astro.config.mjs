@@ -16,7 +16,7 @@ export default defineConfig({
           sidebar: { label: "API reference" },
         }),
       ],
-      sidebar: [{ label: "Guides", items: ["getting-started"] }, typeDocSidebarGroup],
+      sidebar: [{ label: "Guides", items: ["getting-started", "behavior"] }, typeDocSidebarGroup],
     }),
   ],
 });

@@ -1,8 +1,8 @@
 import * as z from "zod/mini";
 import { orNull } from "../core/schemas.js";
 import type {
-  Beneficiary as BeneficiaryValue,
   BeneficiaryListItem as BeneficiaryListItemValue,
+  Beneficiary as BeneficiaryValue,
   CurrencyPair,
 } from "./beneficiaries.js";
 

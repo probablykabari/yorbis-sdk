@@ -48,35 +48,41 @@ export type WalletBalance = {
   /** Stablecoin balances grouped by chain. */
   stablecoin: {
     /** One entry per chain that holds a stablecoin wallet. */
-    chains: {
-      /** The chain the wallet lives on. */
-      chain: Chain | null;
-      /** The wallet address on this chain. */
-      walletAddress: string | null;
-      /** Total balance across all currencies on this chain, in raw token units (for example `"988000000"`). */
-      totalBalance: string | null;
-      /** Balances for each stablecoin currency on this chain. */
-      balances: {
-        /** The stablecoin currency code. */
-        currency: string | null;
-        /** Balance in raw token units (for example `"988000000"`). */
-        balance: string | null;
-        /** Human-readable balance (for example `"988"`). */
-        displayBalance: string | null;
-      }[] | null;
-    }[] | null;
+    chains:
+      | {
+          /** The chain the wallet lives on. */
+          chain: Chain | null;
+          /** The wallet address on this chain. */
+          walletAddress: string | null;
+          /** Total balance across all currencies on this chain, in raw token units (for example `"988000000"`). */
+          totalBalance: string | null;
+          /** Balances for each stablecoin currency on this chain. */
+          balances:
+            | {
+                /** The stablecoin currency code. */
+                currency: string | null;
+                /** Balance in raw token units (for example `"988000000"`). */
+                balance: string | null;
+                /** Human-readable balance (for example `"988"`). */
+                displayBalance: string | null;
+              }[]
+            | null;
+        }[]
+      | null;
   } | null;
   /** Fiat balances grouped by currency. */
   fiat: {
     /** One entry per fiat currency. */
-    currencies: {
-      /** The fiat currency code. */
-      currencyCode: string | null;
-      /** The available balance in this currency. */
-      balance: number | null;
-      /** The portion of the balance on hold. */
-      holdBalance: number | null;
-    }[] | null;
+    currencies:
+      | {
+          /** The fiat currency code. */
+          currencyCode: string | null;
+          /** The available balance in this currency. */
+          balance: number | null;
+          /** The portion of the balance on hold. */
+          holdBalance: number | null;
+        }[]
+      | null;
     /** The number of entries in `currencies`. */
     totalCurrencies: number | null;
   } | null;
@@ -274,10 +280,7 @@ export function transactions(request: Transport) {
      * @returns Resolves to a {@link RequestResult} holding the {@link PreparedTransaction}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/transactions#prepare-stablecoin-transaction | Prepare Stablecoin Transaction}
      */
-    prepare(
-      params: PrepareTransactionParams,
-      options: RequestOptions,
-    ): Promise<RequestResult<PreparedTransaction>> {
+    prepare(params: PrepareTransactionParams, options: RequestOptions): Promise<RequestResult<PreparedTransaction>> {
       return request({
         method: "POST",
         path: "/api/v1/unified/stablecoin/prepare",
@@ -301,10 +304,7 @@ export function transactions(request: Transport) {
      * @returns Resolves to a {@link RequestResult} holding the {@link SubmittedTransaction}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/transactions#submit-stablecoin-transaction | Submit Stablecoin Transaction}
      */
-    submit(
-      params: SubmitTransactionParams,
-      options: RequestOptions,
-    ): Promise<RequestResult<SubmittedTransaction>> {
+    submit(params: SubmitTransactionParams, options: RequestOptions): Promise<RequestResult<SubmittedTransaction>> {
       return request({
         method: "POST",
         path: "/api/v1/unified/stablecoin/payment",
@@ -325,10 +325,7 @@ export function transactions(request: Transport) {
      * @returns Resolves to a {@link RequestResult} holding the {@link AcceptedOfframpQuote}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/transactions#accept-offramp-quote | Accept Offramp Quote}
      */
-    acceptOfframpQuote(
-      transferId: string,
-      options: RequestOptions,
-    ): Promise<RequestResult<AcceptedOfframpQuote>> {
+    acceptOfframpQuote(transferId: string, options: RequestOptions): Promise<RequestResult<AcceptedOfframpQuote>> {
       return request({
         method: "POST",
         path: `/api/v1/unified/stablecoin/offramp/quotes/${encodeURIComponent(transferId)}/accept`,

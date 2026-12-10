@@ -56,9 +56,9 @@ describe("sign", () => {
       .update(`POST\n/api/v1/unified/payments\n${timestamp}\n${bodyHash}`)
       .digest("base64");
 
-    expect(
-      sign({ method: "post", path: "/api/v1/unified/payments", timestamp, body, apiSecret: "secret" }),
-    ).toBe(expected);
+    expect(sign({ method: "post", path: "/api/v1/unified/payments", timestamp, body, apiSecret: "secret" })).toBe(
+      expected,
+    );
   });
 
   it("signs a GET with an empty body", () => {
@@ -68,9 +68,9 @@ describe("sign", () => {
       .update(`GET\n/api/v1/unified/payments\n${timestamp}\n${emptyHash}`)
       .digest("base64");
 
-    expect(
-      sign({ method: "GET", path: "/api/v1/unified/payments", timestamp, body: "", apiSecret: "secret" }),
-    ).toBe(expected);
+    expect(sign({ method: "GET", path: "/api/v1/unified/payments", timestamp, body: "", apiSecret: "secret" })).toBe(
+      expected,
+    );
   });
 });
 
@@ -94,9 +94,7 @@ describe("request headers", () => {
     expect(req.headers.get("X-User-Guid")).toBe("user_1");
     expect(req.headers.get("Content-Type")).toBe("application/json");
     expect(req.headers.get("X-Timestamp")).toMatch(/^\d{10}$/);
-    expect(req.headers.get("X-Request-Id")).toMatch(
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
-    );
+    expect(req.headers.get("X-Request-Id")).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
     expect(new TextDecoder().decode(req.body)).toBe('{"hello":"world"}');
     expect(req.headers.get("X-Signature")).toBe(
       expectedSignature(req.method, req.url.pathname, req.headers.get("X-Timestamp")!, req.body),
@@ -117,9 +115,7 @@ describe("request headers", () => {
 
     const req = received(captured);
     expect(req.body.byteLength).toBe(0);
-    expect(req.headers.get("X-Signature")).toBe(
-      expectedSignature("GET", PATH, req.headers.get("X-Timestamp")!, ""),
-    );
+    expect(req.headers.get("X-Signature")).toBe(expectedSignature("GET", PATH, req.headers.get("X-Timestamp")!, ""));
   });
 
   it("adds a bearer token next to the HMAC headers", async () => {
@@ -248,9 +244,7 @@ describe("query", () => {
     const req = received(captured);
     expect(req.url.search).toBe("?page=2&status=open");
     expect(req.url.searchParams.has("cursor")).toBe(false);
-    expect(req.headers.get("X-Signature")).toBe(
-      expectedSignature("GET", PATH, req.headers.get("X-Timestamp")!, ""),
-    );
+    expect(req.headers.get("X-Signature")).toBe(expectedSignature("GET", PATH, req.headers.get("X-Timestamp")!, ""));
   });
 });
 

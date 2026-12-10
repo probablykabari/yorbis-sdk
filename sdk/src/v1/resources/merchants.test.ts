@@ -374,14 +374,11 @@ describe("generateTransactionSecurityKey", () => {
     let gatewayId: unknown;
     let headers: Headers | undefined;
     server.use(
-      http.post(
-        yorbisApi("/applications/gateway/:gatewayId/transaction-security-key"),
-        ({ params, request }) => {
-          gatewayId = params.gatewayId;
-          headers = request.headers;
-          return HttpResponse.json(transactionSecurityKeyResponse);
-        },
-      ),
+      http.post(yorbisApi("/applications/gateway/:gatewayId/transaction-security-key"), ({ params, request }) => {
+        gatewayId = params.gatewayId;
+        headers = request.headers;
+        return HttpResponse.json(transactionSecurityKeyResponse);
+      }),
     );
 
     const result = await yorbis.merchants.generateTransactionSecurityKey("1363040", bearerOptions);
@@ -404,15 +401,12 @@ describe("configureApplePayDomains", () => {
     let body: unknown;
     let headers: Headers | undefined;
     server.use(
-      http.post(
-        yorbisApi("/applications/gateway/:gatewayId/apple-pay/domains"),
-        async ({ params, request }) => {
-          gatewayId = params.gatewayId;
-          headers = request.headers;
-          body = await request.json();
-          return HttpResponse.json(applePayDomainsResponse);
-        },
-      ),
+      http.post(yorbisApi("/applications/gateway/:gatewayId/apple-pay/domains"), async ({ params, request }) => {
+        gatewayId = params.gatewayId;
+        headers = request.headers;
+        body = await request.json();
+        return HttpResponse.json(applePayDomainsResponse);
+      }),
     );
 
     const result = await yorbis.merchants.configureApplePayDomains(
@@ -436,14 +430,11 @@ describe("getApplePayDomains", () => {
     let gatewayId: unknown;
     let headers: Headers | undefined;
     server.use(
-      http.get(
-        yorbisApi("/applications/gateway/:gatewayId/apple-pay/domains"),
-        ({ params, request }) => {
-          gatewayId = params.gatewayId;
-          headers = request.headers;
-          return HttpResponse.json(applePayDomainsResponse);
-        },
-      ),
+      http.get(yorbisApi("/applications/gateway/:gatewayId/apple-pay/domains"), ({ params, request }) => {
+        gatewayId = params.gatewayId;
+        headers = request.headers;
+        return HttpResponse.json(applePayDomainsResponse);
+      }),
     );
 
     const result = await yorbis.merchants.getApplePayDomains("1363040", bearerOptions);

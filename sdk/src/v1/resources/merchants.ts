@@ -39,10 +39,8 @@ export type {
 } from "./merchants.schemas.js";
 
 export function merchants(request: Transport) {
-  const applicationPath = (applicationId: string) =>
-    `/api/applications/${encodeURIComponent(applicationId)}`;
-  const gatewayPath = (gatewayId: string) =>
-    `/api/applications/gateway/${encodeURIComponent(gatewayId)}`;
+  const applicationPath = (applicationId: string) => `/api/applications/${encodeURIComponent(applicationId)}`;
+  const gatewayPath = (gatewayId: string) => `/api/applications/gateway/${encodeURIComponent(gatewayId)}`;
 
   return {
     /**
@@ -243,11 +241,7 @@ export function merchants(request: Transport) {
      * @returns Resolves to a {@link RequestResult} holding the {@link ApplePayDomains} now configured, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#configure-nmi-apple-pay-domains | Configure NMI Apple Pay domains}
      */
-    configureApplePayDomains(
-      gatewayId: string,
-      params: ConfigureApplePayDomainsParams,
-      options: BearerRequestOptions,
-    ) {
+    configureApplePayDomains(gatewayId: string, params: ConfigureApplePayDomainsParams, options: BearerRequestOptions) {
       return request({
         method: "POST",
         path: `${gatewayPath(gatewayId)}/apple-pay/domains`,

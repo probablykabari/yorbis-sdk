@@ -70,9 +70,7 @@ describe("create", () => {
 
 describe("list", () => {
   it("maps the wire array to camelCase items", async () => {
-    server.use(
-      http.get(yorbisApi("/v1/unified/beneficiaries"), () => HttpResponse.json(listBeneficiariesResponse)),
-    );
+    server.use(http.get(yorbisApi("/v1/unified/beneficiaries"), () => HttpResponse.json(listBeneficiariesResponse)));
 
     const result = await yorbis.beneficiaries.list(options);
 
@@ -93,9 +91,7 @@ describe("list", () => {
 describe("listCurrencyPairs", () => {
   it("maps currency_pairs to currencyPairs", async () => {
     server.use(
-      http.get(yorbisApi("/v1/unified/beneficiaries/currency-pairs"), () =>
-        HttpResponse.json(currencyPairsResponse),
-      ),
+      http.get(yorbisApi("/v1/unified/beneficiaries/currency-pairs"), () => HttpResponse.json(currencyPairsResponse)),
     );
 
     const result = await yorbis.beneficiaries.listCurrencyPairs(options);

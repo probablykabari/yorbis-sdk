@@ -169,9 +169,7 @@ export function createTransport(config: YorbisConfig) {
     return (await parseSuccess(response, input.response)) as Result<ResponseValue<S>, YorbisError>;
   }
 
-  function request<S extends ResponseSpec>(
-    input: RequestInput<S, HmacAuth>,
-  ): Promise<RequestResult<ResponseValue<S>>>;
+  function request<S extends ResponseSpec>(input: RequestInput<S, HmacAuth>): Promise<RequestResult<ResponseValue<S>>>;
   function request<S extends ResponseSpec>(
     input: RequestInput<S, WebhookAuth>,
   ): Promise<Result<ResponseValue<S>, YorbisError>>;

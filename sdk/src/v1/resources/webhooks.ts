@@ -1,9 +1,9 @@
-import type { createYorbis } from "../client.js";
 import type * as z from "zod/mini";
+import type { createYorbis } from "../client.js";
 import type { YorbisError } from "../core/errors.js";
 import type { Result } from "../core/result.js";
 import type { Transport } from "../core/transport.js";
-import { WebhookRegistrationSchema, type WebhookEventTypeSchema } from "./webhooks.schemas.js";
+import { type WebhookEventTypeSchema, WebhookRegistrationSchema } from "./webhooks.schemas.js";
 
 /**
  * An event type that a webhook endpoint can subscribe to.

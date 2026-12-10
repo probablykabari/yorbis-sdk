@@ -1,11 +1,6 @@
 import * as z from "zod/mini";
-import { UnknownRecord, orNull } from "../core/schemas.js";
-import type {
-  CreateVirtualAccountResult,
-  OnrampList,
-  VirtualAccount,
-  VirtualAccountList,
-} from "./virtual-accounts.js";
+import { orNull, UnknownRecord } from "../core/schemas.js";
+import type { CreateVirtualAccountResult, OnrampList, VirtualAccount, VirtualAccountList } from "./virtual-accounts.js";
 
 const BankAccount = z.object({
   routingNumber: orNull(z.string()),
@@ -36,9 +31,7 @@ const VirtualAccountSchema = z.object({
     z.object({
       bankName: orNull(z.string()),
       bankAddress: orNull(z.string()),
-      beneficiary: orNull(
-        z.object({ name: orNull(z.string()), address: orNull(z.string()) }),
-      ),
+      beneficiary: orNull(z.object({ name: orNull(z.string()), address: orNull(z.string()) })),
       ach: orNull(BankAccount),
       wire: orNull(BankAccount),
       rtp: orNull(BankAccount),

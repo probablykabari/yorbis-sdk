@@ -70,9 +70,7 @@ describe("create", () => {
 
 describe("list", () => {
   it("parses the count, cursor and virtual account", async () => {
-    server.use(
-      http.get(yorbisApi(VIRTUAL_ACCOUNTS), () => HttpResponse.json(listVirtualAccountsResponse)),
-    );
+    server.use(http.get(yorbisApi(VIRTUAL_ACCOUNTS), () => HttpResponse.json(listVirtualAccountsResponse)));
 
     const result = await yorbis.virtualAccounts.list({ userGuid: "user_1" });
 

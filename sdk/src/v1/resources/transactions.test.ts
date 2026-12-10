@@ -46,9 +46,7 @@ describe("getWalletBalance", () => {
   });
 
   it("parses the fiat balance", async () => {
-    server.use(
-      http.get(yorbisApi("/v1/unified/wallet/balance"), () => HttpResponse.json(walletBalanceFiat)),
-    );
+    server.use(http.get(yorbisApi("/v1/unified/wallet/balance"), () => HttpResponse.json(walletBalanceFiat)));
 
     const result = await yorbis.transactions.getWalletBalance(options);
 
@@ -194,14 +192,11 @@ describe("acceptOfframpQuote", () => {
     let receivedId: string | readonly string[] | undefined;
     let body: string | undefined;
     server.use(
-      http.post(
-        yorbisApi("/v1/unified/stablecoin/offramp/quotes/:transferId/accept"),
-        async ({ request, params }) => {
-          receivedId = params.transferId;
-          body = await request.text();
-          return HttpResponse.json(acceptOfframpQuote);
-        },
-      ),
+      http.post(yorbisApi("/v1/unified/stablecoin/offramp/quotes/:transferId/accept"), async ({ request, params }) => {
+        receivedId = params.transferId;
+        body = await request.text();
+        return HttpResponse.json(acceptOfframpQuote);
+      }),
     );
 
     const result = await yorbis.transactions.acceptOfframpQuote(transferId, options);
@@ -238,9 +233,7 @@ describe("acceptOfframpQuote", () => {
 
 describe("list", () => {
   it("maps every item field to camelCase", async () => {
-    server.use(
-      http.get(yorbisApi("/v1/unified/transactions"), () => HttpResponse.json(listTransactions)),
-    );
+    server.use(http.get(yorbisApi("/v1/unified/transactions"), () => HttpResponse.json(listTransactions)));
 
     const result = await yorbis.transactions.list(options);
 

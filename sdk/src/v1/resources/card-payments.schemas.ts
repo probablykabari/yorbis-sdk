@@ -5,15 +5,7 @@ const WirePaymentIntent = z.object({
   id: orNull(z.string()),
   amount: orNull(z.number()),
   currency: orNull(z.string()),
-  status: orNull(
-    z.enum([
-      "requires_payment_method",
-      "requires_confirmation",
-      "processing",
-      "succeeded",
-      "canceled",
-    ]),
-  ),
+  status: orNull(z.enum(["requires_payment_method", "requires_confirmation", "processing", "succeeded", "canceled"])),
   payment_method_id: orNull(z.string()),
   client_secret: orNull(z.string()),
   created_at: orNull(z.string()),

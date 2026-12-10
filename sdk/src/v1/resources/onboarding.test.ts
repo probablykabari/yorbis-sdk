@@ -25,8 +25,6 @@ function mockPost(path: string, response: object) {
   return captured;
 }
 
-const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-
 function received(captured: Captured[]) {
   expect(captured).toHaveLength(1);
   return captured[0]!;
@@ -79,7 +77,6 @@ describe("initialize", () => {
     });
     expect(request.headers.get("X-User-Guid")).toBe("usr_operator");
   });
-
 });
 
 describe("getKycStatus", () => {
@@ -114,7 +111,6 @@ describe("getKycStatus", () => {
     expect(request.body).toEqual({ userGuid: "usr_xxxxxxxxxxxx" });
     expect(request.headers.get("X-User-Guid")).toBe("usr_operator");
   });
-
 });
 
 describe("updateKycDocument", () => {
@@ -138,5 +134,4 @@ describe("updateKycDocument", () => {
     expect(request.body).toEqual(updateKycDocumentRequest);
     expect(request.headers.get("X-User-Guid")).toBe("usr_operator");
   });
-
 });

@@ -4,9 +4,7 @@ import { err, ok, type Result } from "./result.js";
 
 export type SchemaSpec = { kind: "raw" | "envelope"; schema: z.ZodMiniType };
 export type ResponseSpec = SchemaSpec | { kind: "binary" };
-export type ResponseValue<S extends ResponseSpec> = S extends SchemaSpec
-  ? z.output<S["schema"]>
-  : ArrayBuffer;
+export type ResponseValue<S extends ResponseSpec> = S extends SchemaSpec ? z.output<S["schema"]> : ArrayBuffer;
 
 const Envelope = z.object({
   success: z.boolean(),
@@ -26,10 +24,7 @@ function validate(schema: z.ZodMiniType, value: unknown, body: unknown): Result<
   });
 }
 
-export async function parseSuccess(
-  response: Response,
-  spec: ResponseSpec,
-): Promise<Result<unknown, YorbisError>> {
+export async function parseSuccess(response: Response, spec: ResponseSpec): Promise<Result<unknown, YorbisError>> {
   if (spec.kind === "binary") return ok(await response.arrayBuffer());
 
   const text = await response.text();

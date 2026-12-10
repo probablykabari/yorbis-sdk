@@ -8,5 +8,8 @@
     "build": "pnpm --filter @deck/yorbis-sdk build",
     "docs:dev": "pnpm --filter @deck/yorbis-sdk-docs dev",
     "docs:build": "pnpm --filter @deck/yorbis-sdk-docs build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10"
   }
 }

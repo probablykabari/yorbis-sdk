@@ -47,11 +47,7 @@ describe("register", () => {
   });
 
   it("returns the registration from the response envelope", async () => {
-    server.use(
-      http.post(yorbisApi("/v1/unified/webhooks/register"), () =>
-        HttpResponse.json(registerWebhookResponse),
-      ),
-    );
+    server.use(http.post(yorbisApi("/v1/unified/webhooks/register"), () => HttpResponse.json(registerWebhookResponse)));
 
     const result = await yorbis.webhooks.register(params, options);
 

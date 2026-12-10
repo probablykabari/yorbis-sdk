@@ -2,7 +2,7 @@ import type { createYorbis } from "../client.js";
 import type { YorbisError } from "../core/errors.js";
 import type { RequestResult } from "../core/result.js";
 import type { RequestOptions, Transport } from "../core/transport.js";
-import { Beneficiary as BeneficiarySchema, BeneficiaryList, CurrencyPairs } from "./beneficiaries.schemas.js";
+import { BeneficiaryList, Beneficiary as BeneficiarySchema, CurrencyPairs } from "./beneficiaries.schemas.js";
 
 /**
  * Address of the beneficiary's bank, used in {@link CreateBeneficiaryParams.bankAddress}.

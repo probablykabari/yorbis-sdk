@@ -1,32 +1,12 @@
 {
-  "name": "@deck/yorbis-sdk",
-  "version": "1.0.0",
-  "description": "",
-  "dependencies": {
-    "zod": "^4.6.7"
-  },
+  "name": "yorbis-sdk-monorepo",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "vitest",
-    "typecheck": "tsc",
-    "build": "tsc -p tsconfig.build.json",
+    "test": "pnpm --filter @deck/yorbis-sdk test",
+    "typecheck": "pnpm --filter @deck/yorbis-sdk typecheck",
+    "build": "pnpm --filter @deck/yorbis-sdk build",
     "docs:dev": "pnpm --filter @deck/yorbis-sdk-docs dev",
     "docs:build": "pnpm --filter @deck/yorbis-sdk-docs build"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@types/node": "^26.6.11",
-    "biome": "^0.3.3",
-    "msw": "^3.0.10",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
-  },
-  "type": "module",
-  "exports": {
-    "./v1": {
-      "types": "./dist/v1/index.d.ts",
-      "default": "./dist/v1/index.js"
-    }
   }
 }

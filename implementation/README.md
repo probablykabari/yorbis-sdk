@@ -133,6 +133,8 @@ Phases 01–08 MUST NOT edit this README. Every note, gap, shared-helper candida
 
 ## Layout
 
+Paths are relative to `sdk/`.
+
 ```
 src/v1/
   index.ts                         # package entry for "@deck/yorbis-sdk/v1"

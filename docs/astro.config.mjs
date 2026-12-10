@@ -11,8 +11,8 @@ export default defineConfig({
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/deckhqteam/yorbis-sdk" }],
       plugins: [
         starlightTypeDoc({
-          entryPoints: ["../src/v1/index.ts"],
-          tsconfig: "../tsconfig.build.json",
+          entryPoints: ["../sdk/src/v1/index.ts"],
+          tsconfig: "../sdk/tsconfig.build.json",
           sidebar: { label: "API reference" },
         }),
       ],

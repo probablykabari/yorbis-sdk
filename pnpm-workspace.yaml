@@ -1,4 +1,5 @@
 packages:
+  - sdk
   - docs
 allowBuilds:
   core-js: true

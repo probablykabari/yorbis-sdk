@@ -1,20 +1,13 @@
 import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
+import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import { createYorbis } from "../client.js";
 import {
   createBeneficiaryResponse,
   currencyPairsResponse,
   listBeneficiariesResponse,
 } from "./__fixtures__/beneficiaries.js";
 import type { CreateBeneficiaryParams } from "./beneficiaries.js";
-
-const yorbis = createYorbis({
-  clientId: "client_123",
-  apiKey: "key_123",
-  apiSecret: "secret_123",
-  environment: "sandbox",
-});
 
 const options = { userGuid: "user_1" };
 

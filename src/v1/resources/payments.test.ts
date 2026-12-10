@@ -1,7 +1,7 @@
 import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
+import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import { createYorbis } from "../client.js";
 import {
   billingReportResponse,
   commissionReportResponse,
@@ -12,12 +12,6 @@ import {
   voidPaymentResponse,
 } from "./__fixtures__/payments.js";
 
-const yorbis = createYorbis({
-  clientId: "client_123",
-  apiKey: "key_123",
-  apiSecret: "secret_123",
-  environment: "sandbox",
-});
 const options = { userGuid: "user-guid-1" };
 
 type Captured = { body: unknown; params: Record<string, unknown> };
@@ -97,6 +91,33 @@ describe("payments.get", () => {
       currency: "USD",
       authCode: "123456",
       orderId: "ORA-ORD-1001",
+    });
+  });
+});
+
+describe("payments.get with omitted fields", () => {
+  it("maps omitted and null fields to null", async () => {
+    server.use(
+      http.get(yorbisApi("/merchant/payments/:paymentId"), () =>
+        HttpResponse.json({ ...paymentDetailsResponse, data: { payment_id: "1", amount: null } }),
+      ),
+    );
+
+    const result = await yorbis.payments.get("1", options);
+
+    expect(result).toEqual({
+      ok: true,
+      requestId: expect.any(String),
+      value: {
+        paymentId: "1",
+        transactionReference: null,
+        status: null,
+        actionType: null,
+        amount: null,
+        currency: null,
+        authCode: null,
+        orderId: null,
+      },
     });
   });
 });

@@ -1,24 +1,29 @@
 import * as z from "zod/mini";
-import type { BeneficiaryListItem as BeneficiaryListItemValue, CurrencyPair } from "./beneficiaries.js";
+import { orNull } from "../core/schemas.js";
+import type {
+  Beneficiary as BeneficiaryValue,
+  BeneficiaryListItem as BeneficiaryListItemValue,
+  CurrencyPair,
+} from "./beneficiaries.js";
 
 export const Beneficiary = z.object({
-  beneficiaryGuid: z.optional(z.string()),
-  payeeName: z.optional(z.string()),
-  payoutMethod: z.optional(z.string()),
-  destinationCurrency: z.optional(z.string()),
-  destinationCountry: z.optional(z.string()),
-  accountNumber: z.optional(z.string()),
-  status: z.optional(z.enum(["ACTIVE", "INACTIVE"])),
-  createdAt: z.optional(z.string()),
-});
+  beneficiaryGuid: orNull(z.string()),
+  payeeName: orNull(z.string()),
+  payoutMethod: orNull(z.string()),
+  destinationCurrency: orNull(z.string()),
+  destinationCountry: orNull(z.string()),
+  accountNumber: orNull(z.string()),
+  status: orNull(z.enum(["ACTIVE", "INACTIVE"])),
+  createdAt: orNull(z.string()),
+}) satisfies z.ZodMiniType<BeneficiaryValue>;
 
 const BeneficiaryListItem = z.pipe(
   z.object({
-    beneficiary_id: z.optional(z.string()),
-    name: z.optional(z.string()),
-    currency_code: z.optional(z.string()),
-    main_bank_account_number: z.optional(z.string()),
-    created_at: z.optional(z.string()),
+    beneficiary_id: orNull(z.string()),
+    name: orNull(z.string()),
+    currency_code: orNull(z.string()),
+    main_bank_account_number: orNull(z.string()),
+    created_at: orNull(z.string()),
   }),
   z.transform(
     (wire): BeneficiaryListItemValue => ({
@@ -35,15 +40,15 @@ export const BeneficiaryList = z.array(BeneficiaryListItem);
 
 export const CurrencyPairs = z.pipe(
   z.object({
-    currency_pairs: z.optional(
+    currency_pairs: orNull(
       z.array(
         z.object({
-          sourceCurrency: z.optional(z.string()),
-          destinationCurrency: z.optional(z.string()),
-          destinationCountry: z.optional(z.string()),
+          sourceCurrency: orNull(z.string()),
+          destinationCurrency: orNull(z.string()),
+          destinationCountry: orNull(z.string()),
         }),
       ),
     ),
   }),
-  z.transform((wire): { currencyPairs?: CurrencyPair[] } => ({ currencyPairs: wire.currency_pairs })),
+  z.transform((wire): { currencyPairs: CurrencyPair[] | null } => ({ currencyPairs: wire.currency_pairs })),
 );

@@ -1,15 +1,9 @@
 import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
+import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import { createYorbis } from "../client.js";
 import { registerWebhookResponse } from "./__fixtures__/webhooks.js";
 import type { RegisterWebhookParams } from "./webhooks.js";
-
-const yorbis = createYorbis({
-  clientId: "client_123",
-  apiKey: "key_123",
-  apiSecret: "secret_123",
-});
 
 const options = { webhookApiKey: "whk_123" };
 
@@ -108,6 +102,16 @@ describe("register", () => {
 
     const result = await yorbis.webhooks.register(params, options);
 
-    expect(result).toEqual({ ok: true, value: {} });
+    expect(result).toEqual({
+      ok: true,
+      value: {
+        webhookId: null,
+        endpointUrl: null,
+        eventTypes: null,
+        status: null,
+        createdAt: null,
+        updatedAt: null,
+      },
+    });
   });
 });

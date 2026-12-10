@@ -1,7 +1,7 @@
 import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
+import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import { createYorbis } from "../client.js";
 import {
   applePayDomainsResponse,
   applicationInfoResponse,
@@ -10,13 +10,6 @@ import {
   merchantApplicationResponse,
   transactionSecurityKeyResponse,
 } from "./__fixtures__/merchants.js";
-
-const yorbis = createYorbis({
-  clientId: "client_123",
-  apiKey: "key_123",
-  apiSecret: "secret_123",
-  environment: "sandbox",
-});
 
 const userGuid = "user_guid_1";
 const accessToken = "token_abc";
@@ -181,6 +174,31 @@ describe("get", () => {
     expect(result.value).toEqual(expectedApplication);
     expect(applicationId).toBe("app_b5e16f2e4bd1fb80");
     expectHmacHeaders(headers!);
+  });
+
+  it("parses absent and null fields to null", async () => {
+    server.use(
+      http.get(yorbisApi("/applications/:applicationId"), () =>
+        HttpResponse.json({
+          ...merchantApplicationResponse,
+          data: { id: "app_1", status: null, fields: [{ id: "fld_dba_name" }] },
+        }),
+      ),
+    );
+
+    const result = await yorbis.merchants.get("app_1", { userGuid });
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value).toEqual({
+      id: "app_1",
+      packageId: null,
+      status: null,
+      fields: [{ id: "fld_dba_name", value: null }],
+      collections: null,
+      createdAt: null,
+      updatedAt: null,
+    });
   });
 });
 

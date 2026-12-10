@@ -1,3 +1,5 @@
+import type { Result } from "./core/result.js";
+import type { YorbisError } from "./core/errors.js";
 import { createTransport, type YorbisConfig } from "./core/transport.js";
 import { beneficiaries } from "./resources/beneficiaries.js";
 import { cardPayments } from "./resources/card-payments.js";

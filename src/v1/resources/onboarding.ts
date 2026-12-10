@@ -1,3 +1,5 @@
+import type { createYorbis } from "../client.js";
+import type { RequestResult } from "../core/result.js";
 import type { RequestOptions, Transport } from "../core/transport.js";
 import { KycDocumentUpdateSchema, KycStatusSchema, OnboardingInitializationSchema } from "./onboarding.schemas.js";
 
@@ -239,7 +241,7 @@ export type OnboardingBusinessProfile = {
 };
 
 /**
- * Parameters for {@link onboarding}'s `initialize` method.
+ * Parameters for {@link createYorbis | yorbis}`.onboarding.initialize`.
  *
  * @remarks
  * - `onboardingType: "INDIVIDUAL"` onboards a single user. `user` is the
@@ -269,35 +271,38 @@ export type InitializeOnboardingParams =
 /**
  * The result of a successful onboarding initialization.
  *
+ * @remarks
+ * Fields the API omits are `null`.
+ *
  * @public
  */
 export type OnboardingInitialization = {
-  /** Unique request identifier. */
-  requestId?: string;
-  /** Onboarding provider used, for example `HIFI`. */
-  provider?: string;
-  /** Type of onboarding, `INDIVIDUAL` or `BUSINESS`. */
-  onboardingType?: string;
-  /** Yorbis-local user GUID. Store it and pass it as `userGuid` to later KYC calls. */
-  localUserGuid?: string;
-  /** Yorbis-local company GUID. */
-  localCompanyGuid?: string;
-  /** Current onboarding status. */
-  status?: string;
-  /** ID of the signed Terms of Service agreement. */
-  signedAgreementId?: string;
-  /** User ID on the provider's system. */
-  providerUserId?: string;
-  /** KYC provider rail used. */
-  kycRail?: string;
-  /** Current KYC status. */
-  kycStatus?: string;
-  /** Human-readable KYC status message. */
-  kycMessage?: string;
+  /** The request identifier the API reports. `null` when the API omits it. */
+  requestId: string | null;
+  /** Onboarding provider used, for example `HIFI`. `null` when the API omits it. */
+  provider: string | null;
+  /** Type of onboarding, `INDIVIDUAL` or `BUSINESS`. `null` when the API omits it. */
+  onboardingType: string | null;
+  /** Yorbis-local user GUID. Store it and pass it as `userGuid` to later KYC calls. `null` when the API omits it. */
+  localUserGuid: string | null;
+  /** Yorbis-local company GUID. `null` when the API omits it. */
+  localCompanyGuid: string | null;
+  /** Current onboarding status. `null` when the API omits it. */
+  status: string | null;
+  /** ID of the signed Terms of Service agreement. `null` when the API omits it. */
+  signedAgreementId: string | null;
+  /** User ID on the provider's system. `null` when the API omits it. */
+  providerUserId: string | null;
+  /** KYC provider rail used. `null` when the API omits it. */
+  kycRail: string | null;
+  /** Current KYC status. `null` when the API omits it. */
+  kycStatus: string | null;
+  /** Human-readable KYC status message. `null` when the API omits it. */
+  kycMessage: string | null;
 };
 
 /**
- * Parameters for {@link onboarding}'s `getKycStatus` method.
+ * Parameters for {@link createYorbis | yorbis}`.onboarding.getKycStatus`.
  *
  * @public
  */
@@ -309,41 +314,44 @@ export type GetKycStatusParams = {
 /**
  * The live KYC status of a user.
  *
+ * @remarks
+ * Fields the API omits are `null`.
+ *
  * @public
  */
 export type KycStatus = {
-  /** Unique request identifier. */
-  requestId?: string;
-  /** User ID on the provider's system. */
-  providerUserId?: string;
-  /** KYC provider rail. */
-  kycRail?: string;
-  /** Current KYC status, for example `PENDING`, `APPROVED`, `INCOMPLETE`, `RFI_PENDING` or `REJECTED`. */
-  kycStatus?: string;
-  /** Human-readable KYC status message. */
-  kycMessage?: string;
-  /** Action to take when the status is `INCOMPLETE` or `RFI_PENDING`, for example `UPDATE_DOCUMENT` or `RESUBMIT`. `null` when there is none. */
-  nextAction?: string | null;
-  /** Review outcome, for example `GREEN` or `RED`. `null` when there is none. */
-  reviewAnswer?: string | null;
-  /** Type of rejection, if applicable. `null` when there is none. */
-  reviewRejectType?: string | null;
-  /** List of rejection reasons. */
-  rejectReasons?: string[];
-  /** Reviewer comment. `null` when there is none. */
-  reviewComment?: string | null;
-  /** Personal information verification status. An opaque provider object; may be absent or `null`. */
-  personalInfo?: Record<string, unknown> | null;
-  /** Identity verification status. An opaque provider object; may be absent or `null`. */
-  identity?: Record<string, unknown> | null;
-  /** Proof of address verification status. An opaque provider object; may be absent or `null`. */
-  proofOfAddress?: Record<string, unknown> | null;
-  /** Questionnaire completion status. An opaque provider object; may be absent or `null`. */
-  questionnaire?: Record<string, unknown> | null;
+  /** The request identifier the API reports. `null` when the API omits it. */
+  requestId: string | null;
+  /** User ID on the provider's system. `null` when the API omits it. */
+  providerUserId: string | null;
+  /** KYC provider rail. `null` when the API omits it. */
+  kycRail: string | null;
+  /** Current KYC status, for example `PENDING`, `APPROVED`, `INCOMPLETE`, `RFI_PENDING` or `REJECTED`. `null` when the API omits it. */
+  kycStatus: string | null;
+  /** Human-readable KYC status message. `null` when the API omits it. */
+  kycMessage: string | null;
+  /** Action to take when the status is `INCOMPLETE` or `RFI_PENDING`, for example `UPDATE_DOCUMENT` or `RESUBMIT`. `null` when the API omits it. */
+  nextAction: string | null;
+  /** Review outcome, for example `GREEN` or `RED`. `null` when the API omits it. */
+  reviewAnswer: string | null;
+  /** Type of rejection, if applicable. `null` when the API omits it. */
+  reviewRejectType: string | null;
+  /** List of rejection reasons. `null` when the API omits it. */
+  rejectReasons: string[] | null;
+  /** Reviewer comment. `null` when the API omits it. */
+  reviewComment: string | null;
+  /** Personal information verification status. An opaque provider object; `null` when the API omits it. */
+  personalInfo: Record<string, unknown> | null;
+  /** Identity verification status. An opaque provider object; `null` when the API omits it. */
+  identity: Record<string, unknown> | null;
+  /** Proof of address verification status. An opaque provider object; `null` when the API omits it. */
+  proofOfAddress: Record<string, unknown> | null;
+  /** Questionnaire completion status. An opaque provider object; `null` when the API omits it. */
+  questionnaire: Record<string, unknown> | null;
 };
 
 /**
- * Parameters for {@link onboarding}'s `updateKycDocument` method.
+ * Parameters for {@link createYorbis | yorbis}`.onboarding.updateKycDocument`.
  *
  * @remarks
  * The SDK does not upload files. `file` is sent to the API unchanged.
@@ -376,23 +384,26 @@ export type UpdateKycDocumentParams = {
 /**
  * The result of a successful KYC document update.
  *
+ * @remarks
+ * Fields the API omits are `null`.
+ *
  * @public
  */
 export type KycDocumentUpdate = {
-  /** The HiFi document ID. */
-  hifiDocumentId?: string;
-  /** The HiFi file ID for the uploaded file. */
-  hifiFileId?: string;
-  /** Whether the document was successfully updated. */
-  documentUpdated?: boolean;
-  /** KYC submission status after the document update. */
-  submitKycStatus?: string;
-  /** Human-readable KYC submission message. */
-  submitKycMessage?: string;
-  /** Next action to take, for example `AWAIT_REVIEW`. */
-  nextAction?: string;
-  /** Summary message. */
-  message?: string;
+  /** The HiFi document ID. `null` when the API omits it. */
+  hifiDocumentId: string | null;
+  /** The HiFi file ID for the uploaded file. `null` when the API omits it. */
+  hifiFileId: string | null;
+  /** Whether the document was successfully updated. `null` when the API omits it. */
+  documentUpdated: boolean | null;
+  /** KYC submission status after the document update. `null` when the API omits it. */
+  submitKycStatus: string | null;
+  /** Human-readable KYC submission message. `null` when the API omits it. */
+  submitKycMessage: string | null;
+  /** Next action to take, for example `AWAIT_REVIEW`. `null` when the API omits it. */
+  nextAction: string | null;
+  /** Summary message. `null` when the API omits it. */
+  message: string | null;
 };
 
 export function onboarding(request: Transport) {
@@ -404,12 +415,14 @@ export function onboarding(request: Transport) {
      * Creates a local Yorbis user and company, generates the HiFi Terms of
      * Service link, and completes the HiFi acceptance step. Store
      * `localUserGuid` from the result and pass it as `userGuid` in later KYC
-     * calls such as `getKycStatus` and `updateKycDocument`. Never throws for
-     * API, network or parse failures.
+     * calls such as `getKycStatus` and `updateKycDocument`. When only the HiFi
+     * acceptance step fails, retry with the same `options.requestId` to resume
+     * the flow; the result carries the `requestId` that was sent, also on
+     * failure. Never throws for API, network or parse failures.
      *
      * @param params - The onboarding type and the user, and for a business the business profile.
-     * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header.
-     * @returns Resolves to a {@link Result} holding the {@link OnboardingInitialization} on success.
+     * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header and an optional `requestId` sent as `X-Request-Id`. A UUID is generated when `requestId` is not set.
+     * @returns Resolves to a {@link RequestResult} holding the {@link OnboardingInitialization} on success.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/unified-onboarding#initialize-external-onboarding | Initialize External Onboarding}
      * @see {@link https://dev.unified.yorbisapp.com/docs/onboarding/overview | Onboarding overview}
      */
@@ -418,7 +431,7 @@ export function onboarding(request: Transport) {
         method: "POST",
         path: "/api/v1/unified/onboarding/init",
         body: { json: params },
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: OnboardingInitializationSchema },
       }),
 
@@ -434,8 +447,8 @@ export function onboarding(request: Transport) {
      * other. Never throws for API, network or parse failures.
      *
      * @param params - The user whose KYC status is checked.
-     * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header.
-     * @returns Resolves to a {@link Result} holding the {@link KycStatus} on success.
+     * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header and an optional `requestId` sent as `X-Request-Id`. A UUID is generated when `requestId` is not set.
+     * @returns Resolves to a {@link RequestResult} holding the {@link KycStatus} on success.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/unified-onboarding#get-kyc-status | Get KYC Status}
      */
     getKycStatus: (params: GetKycStatusParams, options: RequestOptions) =>
@@ -443,7 +456,7 @@ export function onboarding(request: Transport) {
         method: "POST",
         path: "/api/v1/unified/onboarding/kyc/status",
         body: { json: params },
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: KycStatusSchema },
       }),
 
@@ -461,8 +474,8 @@ export function onboarding(request: Transport) {
      * throws for API, network or parse failures.
      *
      * @param params - The document to update, its Base64-encoded content and metadata.
-     * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header.
-     * @returns Resolves to a {@link Result} holding the {@link KycDocumentUpdate} on success.
+     * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header and an optional `requestId` sent as `X-Request-Id`. A UUID is generated when `requestId` is not set.
+     * @returns Resolves to a {@link RequestResult} holding the {@link KycDocumentUpdate} on success.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/unified-onboarding#update-kyc-document | Update KYC Document}
      */
     updateKycDocument: (params: UpdateKycDocumentParams, options: RequestOptions) =>
@@ -470,7 +483,7 @@ export function onboarding(request: Transport) {
         method: "POST",
         path: "/api/v1/unified/onboarding/kyc/documents/update",
         body: { json: params },
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: KycDocumentUpdateSchema },
       }),
   };

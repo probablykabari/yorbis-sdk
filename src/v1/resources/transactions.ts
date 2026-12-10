@@ -1,5 +1,6 @@
+import type { createYorbis } from "../client.js";
 import type { YorbisError } from "../core/errors.js";
-import type { Result } from "../core/result.js";
+import type { RequestResult, Result } from "../core/result.js";
 import type { RequestOptions, Transport } from "../core/transport.js";
 import {
   AcceptedOfframpQuoteSchema,
@@ -32,7 +33,7 @@ export type Chain = "ETHEREUM" | "POLYGON";
 export type PaymentType = "OFFRAMP" | "CRYPTO_TRANSFER";
 
 /**
- * A user's wallet balance, as returned by `transactions.getWalletBalance`.
+ * A user's wallet balance, as returned by {@link createYorbis | yorbis}`.transactions.getWalletBalance`.
  *
  * @remarks
  * The shape depends on the wallet type. Stablecoin wallets return balances
@@ -43,46 +44,46 @@ export type PaymentType = "OFFRAMP" | "CRYPTO_TRANSFER";
  */
 export type WalletBalance = {
   /** Stablecoin balances grouped by chain. */
-  stablecoin?: {
+  stablecoin: {
     /** One entry per chain that holds a stablecoin wallet. */
-    chains?: {
+    chains: {
       /** The chain the wallet lives on. */
-      chain?: Chain;
+      chain: Chain | null;
       /** The wallet address on this chain. */
-      walletAddress?: string;
+      walletAddress: string | null;
       /** Total balance across all currencies on this chain, in raw token units (for example `"988000000"`). */
-      totalBalance?: string;
+      totalBalance: string | null;
       /** Balances for each stablecoin currency on this chain. */
-      balances?: {
+      balances: {
         /** The stablecoin currency code. */
-        currency?: string;
+        currency: string | null;
         /** Balance in raw token units (for example `"988000000"`). */
-        balance?: string;
+        balance: string | null;
         /** Human-readable balance (for example `"988"`). */
-        displayBalance?: string;
-      }[];
-    }[];
+        displayBalance: string | null;
+      }[] | null;
+    }[] | null;
   } | null;
   /** Fiat balances grouped by currency. */
-  fiat?: {
+  fiat: {
     /** One entry per fiat currency. */
-    currencies?: {
+    currencies: {
       /** The fiat currency code. */
-      currencyCode?: string;
+      currencyCode: string | null;
       /** The available balance in this currency. */
-      balance?: number;
+      balance: number | null;
       /** The portion of the balance on hold. */
-      holdBalance?: number;
-    }[];
+      holdBalance: number | null;
+    }[] | null;
     /** The number of entries in `currencies`. */
-    totalCurrencies?: number;
+    totalCurrencies: number | null;
   } | null;
   /** When the balance was read, in epoch milliseconds (per the API example, `1717200000000`). */
-  timestamp?: number;
+  timestamp: number | null;
 };
 
 /**
- * Parameters for `transactions.prepare`.
+ * Parameters for {@link createYorbis | yorbis}`.transactions.prepare`.
  *
  * @public
  */
@@ -92,7 +93,7 @@ export type PrepareTransactionParams = {
 };
 
 /**
- * A form template for a stablecoin payment, as returned by `transactions.prepare`.
+ * A form template for a stablecoin payment, as returned by {@link createYorbis | yorbis}`.transactions.prepare`.
  *
  * @public
  */
@@ -101,11 +102,11 @@ export type PreparedTransaction = {
    * The form template. Its fields differ by {@link PaymentType}, and the SDK
    * passes it through without interpreting it.
    */
-  transactionForm?: Record<string, unknown>;
+  transactionForm: Record<string, unknown> | null;
 };
 
 /**
- * Parameters for `transactions.submit`.
+ * Parameters for {@link createYorbis | yorbis}`.transactions.submit`.
  *
  * @remarks
  * Which fields apply depends on `paymentType`. For `"CRYPTO_TRANSFER"`, use
@@ -147,58 +148,58 @@ export type SubmitTransactionParams = {
   /**
    * Whether the API accepts the offramp quote immediately. When `false`, the
    * response holds an open quote; pass its `transferId` to
-   * `transactions.acceptOfframpQuote` to complete the payment. Used for `"OFFRAMP"`.
+   * {@link createYorbis | yorbis}`.transactions.acceptOfframpQuote` to complete the payment. Used for `"OFFRAMP"`.
    */
   autoAcceptQuote?: boolean;
 };
 
 /**
- * A submitted stablecoin payment, as returned by `transactions.submit`.
+ * A submitted stablecoin payment, as returned by {@link createYorbis | yorbis}`.transactions.submit`.
  *
  * @public
  */
 export type SubmittedTransaction = {
   /** The type of payment that was submitted. */
-  paymentType?: string;
+  paymentType: string | null;
   /** The provider that processes the payment. */
-  provider?: string;
+  provider: string | null;
   /** The provider's ID for the transaction. */
-  providerTransactionId?: string;
+  providerTransactionId: string | null;
   /** The current status of the transaction. */
-  status?: string;
+  status: string | null;
   /** Whether the offramp quote has been accepted. */
-  quoteAccepted?: boolean;
-  /** The ID of the transfer. Pass it to `transactions.acceptOfframpQuote` to accept an open offramp quote. */
-  transferId?: string;
+  quoteAccepted: boolean | null;
+  /** The ID of the transfer. Pass it to {@link createYorbis | yorbis}`.transactions.acceptOfframpQuote` to accept an open offramp quote. */
+  transferId: string | null;
   /** The raw response from the provider. The SDK does not interpret it. */
-  providerResponse?: Record<string, unknown>;
+  providerResponse: Record<string, unknown> | null;
 };
 
 /**
  * The provider's confirmation of an accepted offramp quote, as returned by
- * `transactions.acceptOfframpQuote`.
+ * {@link createYorbis | yorbis}`.transactions.acceptOfframpQuote`.
  *
  * @public
  */
 export type AcceptedOfframpQuote = {
   /** The type of transfer the provider created. */
-  transferType?: string;
+  transferType: string | null;
   /** The transfer details from the provider. The SDK does not interpret them. */
-  transferDetails?: Record<string, unknown>;
+  transferDetails: Record<string, unknown> | null;
 };
 
 /**
- * A transaction in the history returned by `transactions.list`.
+ * A transaction in the history returned by {@link createYorbis | yorbis}`.transactions.list`.
  *
  * @public
  */
 export type TransactionListItem = {
   /** The ID of the transaction. */
-  transactionId?: string;
+  transactionId: string | null;
   /** The reference for the transaction. */
-  transactionReference?: string;
+  transactionReference: string | null;
   /** The provider that processed the transaction. */
-  provider?: string;
+  provider: string | null;
   /**
    * The kind of transaction.
    *
@@ -207,23 +208,23 @@ export type TransactionListItem = {
    * - `"TRANSFER"` — a transfer.
    * - `"ONRAMP"` — fiat converted to stablecoin.
    */
-  transactionType?: "OFFRAMP" | "TRANSFER" | "ONRAMP";
+  transactionType: "OFFRAMP" | "TRANSFER" | "ONRAMP" | null;
   /** The current status of the transaction. */
-  status?: string;
+  status: string | null;
   /** The currency code of the transaction. */
-  currencyCode?: string;
+  currencyCode: string | null;
   /** The amount delivered to the destination. */
-  destinationAmount?: number;
+  destinationAmount: number | null;
   /** The currency of the destination amount. */
-  destinationCurrency?: string;
+  destinationCurrency: string | null;
   /** The name of the beneficiary. */
-  beneficiaryName?: string;
-  /** A free-text description, when one is set. */
-  description?: string | null;
+  beneficiaryName: string | null;
+  /** A free-text description. `null` when the API omits it. */
+  description: string | null;
   /** The provider's ID for the transaction. */
-  providerTransactionId?: string;
+  providerTransactionId: string | null;
   /** When the transaction was initiated, as a timestamp string. */
-  initiatedAt?: string;
+  initiatedAt: string | null;
 };
 
 export function transactions(request: Transport) {
@@ -235,14 +236,14 @@ export function transactions(request: Transport) {
      * The shape differs by wallet type; see {@link WalletBalance}.
      *
      * @param options - Request options, including the user to act for.
-     * @returns Resolves to a {@link Result} holding the {@link WalletBalance}, or a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} holding the {@link WalletBalance}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/transactions#get-wallet-balance | Get Wallet Balance}
      */
-    getWalletBalance(options: RequestOptions): Promise<Result<WalletBalance, YorbisError>> {
+    getWalletBalance(options: RequestOptions): Promise<RequestResult<WalletBalance>> {
       return request({
         method: "GET",
         path: "/api/v1/unified/wallet/balance",
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "raw", schema: WalletBalanceSchema },
       });
     },
@@ -256,18 +257,18 @@ export function transactions(request: Transport) {
      *
      * @param params - The payment type to prepare a form for.
      * @param options - Request options, including the user to act for.
-     * @returns Resolves to a {@link Result} holding the {@link PreparedTransaction}, or a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} holding the {@link PreparedTransaction}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/transactions#prepare-stablecoin-transaction | Prepare Stablecoin Transaction}
      */
     prepare(
       params: PrepareTransactionParams,
       options: RequestOptions,
-    ): Promise<Result<PreparedTransaction, YorbisError>> {
+    ): Promise<RequestResult<PreparedTransaction>> {
       return request({
         method: "POST",
         path: "/api/v1/unified/stablecoin/prepare",
         body: { json: { paymentType: params.paymentType } },
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: PreparedTransactionSchema },
       });
     },
@@ -283,18 +284,18 @@ export function transactions(request: Transport) {
      *
      * @param params - The payment to submit.
      * @param options - Request options, including the user to act for.
-     * @returns Resolves to a {@link Result} holding the {@link SubmittedTransaction}, or a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} holding the {@link SubmittedTransaction}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/transactions#submit-stablecoin-transaction | Submit Stablecoin Transaction}
      */
     submit(
       params: SubmitTransactionParams,
       options: RequestOptions,
-    ): Promise<Result<SubmittedTransaction, YorbisError>> {
+    ): Promise<RequestResult<SubmittedTransaction>> {
       return request({
         method: "POST",
         path: "/api/v1/unified/stablecoin/payment",
         body: { json: params },
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: SubmittedTransactionSchema },
       });
     },
@@ -307,17 +308,17 @@ export function transactions(request: Transport) {
      *
      * @param transferId - The `transferId` from the {@link SubmittedTransaction} returned by `submit`.
      * @param options - Request options, including the user to act for.
-     * @returns Resolves to a {@link Result} holding the {@link AcceptedOfframpQuote}, or a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} holding the {@link AcceptedOfframpQuote}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/transactions#accept-offramp-quote | Accept Offramp Quote}
      */
     acceptOfframpQuote(
       transferId: string,
       options: RequestOptions,
-    ): Promise<Result<AcceptedOfframpQuote, YorbisError>> {
+    ): Promise<RequestResult<AcceptedOfframpQuote>> {
       return request({
         method: "POST",
         path: `/api/v1/unified/stablecoin/offramp/quotes/${encodeURIComponent(transferId)}/accept`,
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: AcceptedOfframpQuoteSchema },
       });
     },
@@ -329,14 +330,14 @@ export function transactions(request: Transport) {
      * The endpoint takes no query parameters and does not paginate.
      *
      * @param options - Request options, including the user to act for.
-     * @returns Resolves to a {@link Result} holding an array of {@link TransactionListItem}, or a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} holding an array of {@link TransactionListItem}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/transactions#list-transactions | List Transactions}
      */
-    list(options: RequestOptions): Promise<Result<TransactionListItem[], YorbisError>> {
+    list(options: RequestOptions): Promise<RequestResult<TransactionListItem[]>> {
       return request({
         method: "GET",
         path: "/api/v1/unified/transactions",
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: TransactionListSchema },
       });
     },

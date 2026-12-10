@@ -1,6 +1,7 @@
+import type { createYorbis } from "../client.js";
 import { parseSuccess, type ResponseSpec, type ResponseValue } from "./envelope.js";
 import { apiError, type YorbisError } from "./errors.js";
-import { err, type Result } from "./result.js";
+import { err, type RequestResult, type Result } from "./result.js";
 import { sign } from "./signer.js";
 
 /**
@@ -56,6 +57,13 @@ export type YorbisConfig = {
 export type RequestOptions = {
   /** The GUID of the user the request acts for, sent as the `X-User-Guid` header. */
   userGuid: string;
+  /**
+   * The ID of this request, sent as the `X-Request-Id` header. Pass the ID of a failed
+   * request to retry it as the same request.
+   *
+   * @defaultValue A new random UUID for each call.
+   */
+  requestId?: string;
 };
 
 /**
@@ -71,16 +79,16 @@ export type BearerRequestOptions = RequestOptions & {
   accessToken: string;
 };
 
-type Auth =
-  | { kind: "hmac"; userGuid: string; accessToken?: string }
-  | { kind: "webhook"; webhookApiKey: string };
+type HmacAuth = { kind: "hmac"; accessToken?: string } & RequestOptions;
+type WebhookAuth = { kind: "webhook"; webhookApiKey: string };
+type Auth = HmacAuth | WebhookAuth;
 
-type RequestInput<S extends ResponseSpec> = {
+type RequestInput<S extends ResponseSpec, A extends Auth = Auth> = {
   method: "GET" | "POST";
   path: string;
   query?: Record<string, string | number | undefined>;
   body?: { json: unknown } | { form: FormData };
-  auth: Auth;
+  auth: A;
   headers?: Record<string, string>;
   response: S;
 };
@@ -93,8 +101,9 @@ const BASE_URLS = {
 export function createTransport(config: YorbisConfig) {
   const baseUrl = config.baseUrl ?? BASE_URLS[config.environment ?? "sandbox"];
 
-  return async function request<S extends ResponseSpec>(
+  async function send<S extends ResponseSpec>(
     input: RequestInput<S>,
+    requestId: string,
   ): Promise<Result<ResponseValue<S>, YorbisError>> {
     const url = new URL(baseUrl + input.path);
     for (const [key, value] of Object.entries(input.query ?? {})) {
@@ -120,7 +129,7 @@ export function createTransport(config: YorbisConfig) {
       headers.set("X-Client-Id", config.clientId);
       headers.set("X-API-Key", config.apiKey);
       headers.set("X-Timestamp", timestamp);
-      headers.set("X-Request-Id", crypto.randomUUID());
+      headers.set("X-Request-Id", requestId);
       headers.set("X-User-Guid", input.auth.userGuid);
       headers.set(
         "X-Signature",
@@ -154,7 +163,21 @@ export function createTransport(config: YorbisConfig) {
 
     if (!response.ok) return err(await apiError(response));
     return (await parseSuccess(response, input.response)) as Result<ResponseValue<S>, YorbisError>;
-  };
+  }
+
+  function request<S extends ResponseSpec>(
+    input: RequestInput<S, HmacAuth>,
+  ): Promise<RequestResult<ResponseValue<S>>>;
+  function request<S extends ResponseSpec>(
+    input: RequestInput<S, WebhookAuth>,
+  ): Promise<Result<ResponseValue<S>, YorbisError>>;
+  async function request<S extends ResponseSpec>(input: RequestInput<S>) {
+    if (input.auth.kind === "webhook") return send(input, "");
+    const requestId = input.auth.requestId ?? crypto.randomUUID();
+    return { ...(await send(input, requestId)), requestId };
+  }
+
+  return request;
 }
 
 export type Transport = ReturnType<typeof createTransport>;

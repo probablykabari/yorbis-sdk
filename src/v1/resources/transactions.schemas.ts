@@ -1,4 +1,5 @@
 import * as z from "zod/mini";
+import { orNull, UnknownRecord } from "../core/schemas.js";
 import type {
   AcceptedOfframpQuote,
   PreparedTransaction,
@@ -8,65 +9,60 @@ import type {
 } from "./transactions.js";
 
 const Chain = z.enum(["ETHEREUM", "POLYGON"]);
-const Opaque = z.record(z.string(), z.unknown());
 
 export const WalletBalanceSchema: z.ZodMiniType<WalletBalance> = z.object({
-  stablecoin: z.optional(
-    z.nullable(
-      z.object({
-        chains: z.optional(
-          z.array(
-            z.object({
-              chain: z.optional(Chain),
-              walletAddress: z.optional(z.string()),
-              totalBalance: z.optional(z.string()),
-              balances: z.optional(
-                z.array(
-                  z.object({
-                    currency: z.optional(z.string()),
-                    balance: z.optional(z.string()),
-                    displayBalance: z.optional(z.string()),
-                  }),
-                ),
+  stablecoin: orNull(
+    z.object({
+      chains: orNull(
+        z.array(
+          z.object({
+            chain: orNull(Chain),
+            walletAddress: orNull(z.string()),
+            totalBalance: orNull(z.string()),
+            balances: orNull(
+              z.array(
+                z.object({
+                  currency: orNull(z.string()),
+                  balance: orNull(z.string()),
+                  displayBalance: orNull(z.string()),
+                }),
               ),
-            }),
-          ),
+            ),
+          }),
         ),
-      }),
-    ),
+      ),
+    }),
   ),
-  fiat: z.optional(
-    z.nullable(
-      z.object({
-        currencies: z.optional(
-          z.array(
-            z.object({
-              currencyCode: z.optional(z.string()),
-              balance: z.optional(z.number()),
-              holdBalance: z.optional(z.number()),
-            }),
-          ),
+  fiat: orNull(
+    z.object({
+      currencies: orNull(
+        z.array(
+          z.object({
+            currencyCode: orNull(z.string()),
+            balance: orNull(z.number()),
+            holdBalance: orNull(z.number()),
+          }),
         ),
-        totalCurrencies: z.optional(z.number()),
-      }),
-    ),
+      ),
+      totalCurrencies: orNull(z.number()),
+    }),
   ),
-  timestamp: z.optional(z.number()),
+  timestamp: orNull(z.number()),
 });
 
 export const PreparedTransactionSchema: z.ZodMiniType<PreparedTransaction> = z.object({
-  transactionForm: z.optional(Opaque),
+  transactionForm: orNull(UnknownRecord),
 });
 
 export const SubmittedTransactionSchema = z.pipe(
   z.object({
-    payment_type: z.optional(z.string()),
-    provider: z.optional(z.string()),
-    provider_transaction_id: z.optional(z.string()),
-    status: z.optional(z.string()),
-    quote_accepted: z.optional(z.boolean()),
-    transfer_id: z.optional(z.string()),
-    provider_response: z.optional(Opaque),
+    payment_type: orNull(z.string()),
+    provider: orNull(z.string()),
+    provider_transaction_id: orNull(z.string()),
+    status: orNull(z.string()),
+    quote_accepted: orNull(z.boolean()),
+    transfer_id: orNull(z.string()),
+    provider_response: orNull(UnknownRecord),
   }),
   z.transform(
     (d): SubmittedTransaction => ({
@@ -82,25 +78,25 @@ export const SubmittedTransactionSchema = z.pipe(
 );
 
 export const AcceptedOfframpQuoteSchema: z.ZodMiniType<AcceptedOfframpQuote> = z.object({
-  transferType: z.optional(z.string()),
-  transferDetails: z.optional(Opaque),
+  transferType: orNull(z.string()),
+  transferDetails: orNull(UnknownRecord),
 });
 
 export const TransactionListSchema = z.array(
   z.pipe(
     z.object({
-      transaction_id: z.optional(z.string()),
-      transaction_reference: z.optional(z.string()),
-      provider: z.optional(z.string()),
-      transaction_type: z.optional(z.enum(["OFFRAMP", "TRANSFER", "ONRAMP"])),
-      status: z.optional(z.string()),
-      currency_code: z.optional(z.string()),
-      destination_amount: z.optional(z.number()),
-      destination_currency: z.optional(z.string()),
-      beneficiary_name: z.optional(z.string()),
-      description: z.optional(z.nullable(z.string())),
-      provider_transaction_id: z.optional(z.string()),
-      initiated_at: z.optional(z.string()),
+      transaction_id: orNull(z.string()),
+      transaction_reference: orNull(z.string()),
+      provider: orNull(z.string()),
+      transaction_type: orNull(z.enum(["OFFRAMP", "TRANSFER", "ONRAMP"])),
+      status: orNull(z.string()),
+      currency_code: orNull(z.string()),
+      destination_amount: orNull(z.number()),
+      destination_currency: orNull(z.string()),
+      beneficiary_name: orNull(z.string()),
+      description: orNull(z.string()),
+      provider_transaction_id: orNull(z.string()),
+      initiated_at: orNull(z.string()),
     }),
     z.transform(
       (t): TransactionListItem => ({

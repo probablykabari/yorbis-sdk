@@ -1,4 +1,5 @@
 import * as z from "zod/mini";
+import type { Result } from "./result.js";
 
 /**
  * The error carried by a failed {@link Result}. SDK methods return it instead of throwing.

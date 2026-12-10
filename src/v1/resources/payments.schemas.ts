@@ -1,7 +1,9 @@
 import * as z from "zod/mini";
+import type { createYorbis } from "../client.js";
+import { orNull } from "../core/schemas.js";
 
 /**
- * Parameters for {@link payments}`.process`.
+ * Parameters for {@link createYorbis | yorbis}`.payments.process`.
  *
  * @public
  */
@@ -57,7 +59,7 @@ export function toProcessPaymentWire(params: ProcessPaymentParams) {
 }
 
 /**
- * Filters for {@link payments}`.transactionReport`.
+ * Filters for {@link createYorbis | yorbis}`.payments.transactionReport`.
  *
  * @remarks
  * The API requires one of {@link TransactionReportParams.merchantId} or
@@ -111,7 +113,7 @@ export type TransactionReportParams = {
 };
 
 /**
- * Filters for {@link payments}`.billingReport`.
+ * Filters for {@link createYorbis | yorbis}`.payments.billingReport`.
  *
  * @public
  */
@@ -131,7 +133,7 @@ export type BillingReportParams = {
 };
 
 /**
- * Filters for {@link payments}`.commissionReport`.
+ * Filters for {@link createYorbis | yorbis}`.payments.commissionReport`.
  *
  * @public
  */
@@ -147,7 +149,7 @@ export type CommissionReportParams = {
 };
 
 /**
- * Parameters for {@link payments}`.void`.
+ * Parameters for {@link createYorbis | yorbis}`.payments.void`.
  *
  * @public
  */
@@ -163,7 +165,7 @@ export function toVoidPaymentWire(params: VoidPaymentParams) {
 }
 
 /**
- * Parameters for {@link payments}`.refund`.
+ * Parameters for {@link createYorbis | yorbis}`.payments.refund`.
  *
  * @public
  */
@@ -181,14 +183,14 @@ export type RefundPaymentParams = {
 const PaymentStatus = z.enum(["APPROVED", "DECLINED", "ERROR"]);
 
 const chargeFields = {
-  transaction_reference: z.optional(z.string()),
-  provider_transaction_id: z.optional(z.string()),
-  status: z.optional(PaymentStatus),
-  amount: z.optional(z.number()),
-  currency: z.optional(z.string()),
-  auth_code: z.optional(z.string()),
-  order_id: z.optional(z.string()),
-  response_text: z.optional(z.string()),
+  transaction_reference: orNull(z.string()),
+  provider_transaction_id: orNull(z.string()),
+  status: orNull(PaymentStatus),
+  amount: orNull(z.number()),
+  currency: orNull(z.string()),
+  auth_code: orNull(z.string()),
+  order_id: orNull(z.string()),
+  response_text: orNull(z.string()),
 };
 
 type ChargeWire = z.output<z.ZodMiniObject<typeof chargeFields>>;
@@ -207,7 +209,7 @@ const toCharge = (d: ChargeWire) => ({
 export const PaymentChargeSchema = z.pipe(z.object(chargeFields), z.transform(toCharge));
 
 /**
- * The result of a card charge, as returned by {@link payments}`.process`.
+ * The result of a card charge, as returned by {@link createYorbis | yorbis}`.payments.process`.
  *
  * @remarks
  * - `transactionReference` — the Yorbis transaction reference.
@@ -219,7 +221,7 @@ export const PaymentChargeSchema = z.pipe(z.object(chargeFields), z.transform(to
  * - `orderId` — the merchant order or invoice reference.
  * - `responseText` — the processor's response message, for example `"Transaction Approved"`.
  *
- * All fields are optional because the API does not mark any as required.
+ * Every field is `null` when the API omits it, because the API does not mark any as required.
  *
  * @public
  */
@@ -227,14 +229,14 @@ export type PaymentCharge = z.output<typeof PaymentChargeSchema>;
 
 export const PaymentDetailsSchema = z.pipe(
   z.object({
-    payment_id: z.optional(z.string()),
-    transaction_reference: z.optional(z.string()),
-    status: z.optional(z.string()),
-    action_type: z.optional(z.string()),
-    amount: z.optional(z.number()),
-    currency: z.optional(z.string()),
-    auth_code: z.optional(z.string()),
-    order_id: z.optional(z.string()),
+    payment_id: orNull(z.string()),
+    transaction_reference: orNull(z.string()),
+    status: orNull(z.string()),
+    action_type: orNull(z.string()),
+    amount: orNull(z.number()),
+    currency: orNull(z.string()),
+    auth_code: orNull(z.string()),
+    order_id: orNull(z.string()),
   }),
   z.transform((d) => ({
     paymentId: d.payment_id,
@@ -249,7 +251,7 @@ export const PaymentDetailsSchema = z.pipe(
 );
 
 /**
- * A payment's status and processor authorization details, as returned by {@link payments}`.get`.
+ * A payment's status and processor authorization details, as returned by {@link createYorbis | yorbis}`.payments.get`.
  *
  * @remarks
  * - `paymentId` — the payment ID.
@@ -261,26 +263,26 @@ export const PaymentDetailsSchema = z.pipe(
  * - `authCode` — the processor authorization code.
  * - `orderId` — the merchant order or invoice reference.
  *
- * All fields are optional because the API does not mark any as required.
+ * Every field is `null` when the API omits it, because the API does not mark any as required.
  *
  * @public
  */
 export type PaymentDetails = z.output<typeof PaymentDetailsSchema>;
 
 const TransactionReportRecordSchema = z.object({
-  transactionId: z.optional(z.string()),
-  merchantId: z.optional(z.string()),
-  transactionType: z.optional(z.string()),
-  actionType: z.optional(z.string()),
-  amount: z.optional(z.string()),
-  status: z.optional(z.string()),
-  orderId: z.optional(z.string()),
-  date: z.optional(z.string()),
-  cardBrand: z.optional(z.string()),
-  last4: z.optional(z.string()),
-  firstName: z.optional(z.string()),
-  lastName: z.optional(z.string()),
-  email: z.optional(z.string()),
+  transactionId: orNull(z.string()),
+  merchantId: orNull(z.string()),
+  transactionType: orNull(z.string()),
+  actionType: orNull(z.string()),
+  amount: orNull(z.string()),
+  status: orNull(z.string()),
+  orderId: orNull(z.string()),
+  date: orNull(z.string()),
+  cardBrand: orNull(z.string()),
+  last4: orNull(z.string()),
+  firstName: orNull(z.string()),
+  lastName: orNull(z.string()),
+  email: orNull(z.string()),
 });
 
 /**
@@ -299,21 +301,21 @@ const TransactionReportRecordSchema = z.object({
  * - `last4` — the last four digits of the card number.
  * - `firstName`, `lastName`, `email` — the customer's name and email.
  *
- * All fields are optional because the API does not mark any as required.
+ * Every field is `null` when the API omits it, because the API does not mark any as required.
  *
  * @public
  */
 export type TransactionReportRecord = z.output<typeof TransactionReportRecordSchema>;
 
 export const TransactionReportSchema = z.object({
-  total: z.optional(z.number()),
-  maxResults: z.optional(z.string()),
-  offset: z.optional(z.string()),
-  transactions: z.optional(z.array(TransactionReportRecordSchema)),
+  total: orNull(z.number()),
+  maxResults: orNull(z.string()),
+  offset: orNull(z.string()),
+  transactions: orNull(z.array(TransactionReportRecordSchema)),
 });
 
 /**
- * A page of transactions, as returned by {@link payments}`.transactionReport`.
+ * A page of transactions, as returned by {@link createYorbis | yorbis}`.payments.transactionReport`.
  *
  * @remarks
  * - `total` — the total number of matching transactions.
@@ -321,16 +323,14 @@ export const TransactionReportSchema = z.object({
  * - `offset` — the zero-based record offset of this page, as a string.
  * - `transactions` — the transactions on this page; see {@link TransactionReportRecord}.
  *
- * All fields are optional because the API does not mark any as required.
+ * Every field is `null` when the API omits it, because the API does not mark any as required.
  *
  * @public
  */
 export type TransactionReport = z.output<typeof TransactionReportSchema>;
 
-export const OpaqueReportSchema = z.record(z.string(), z.unknown());
-
 /**
- * An NMI billing report, as returned by {@link payments}`.billingReport`.
+ * An NMI billing report, as returned by {@link createYorbis | yorbis}`.payments.billingReport`.
  *
  * @remarks
  * The API does not describe the shape of this payload, so the SDK returns it unchanged.
@@ -340,7 +340,7 @@ export const OpaqueReportSchema = z.record(z.string(), z.unknown());
 export type BillingReport = Record<string, unknown>;
 
 /**
- * An NMI commission report, as returned by {@link payments}`.commissionReport`.
+ * An NMI commission report, as returned by {@link createYorbis | yorbis}`.payments.commissionReport`.
  *
  * @remarks
  * The API does not describe the shape of this payload, so the SDK returns it unchanged.
@@ -352,8 +352,8 @@ export type CommissionReport = Record<string, unknown>;
 export const PaymentActionSchema = z.pipe(
   z.object({
     ...chargeFields,
-    action_type: z.optional(z.enum(["sale", "auth", "capture", "void", "refund"])),
-    created_at: z.optional(z.string()),
+    action_type: orNull(z.enum(["sale", "auth", "capture", "void", "refund"])),
+    created_at: orNull(z.string()),
   }),
   z.transform((d) => ({
     ...toCharge(d),
@@ -363,14 +363,14 @@ export const PaymentActionSchema = z.pipe(
 );
 
 /**
- * The result of voiding or refunding a payment, as returned by {@link payments}`.void` and {@link payments}`.refund`.
+ * The result of voiding or refunding a payment, as returned by {@link createYorbis | yorbis}`.payments.void` and {@link createYorbis | yorbis}`.payments.refund`.
  *
  * @remarks
  * Has every field of {@link PaymentCharge}, plus:
  * - `actionType` — the action performed: `"sale"`, `"auth"`, `"capture"`, `"void"` or `"refund"`.
  * - `createdAt` — ISO 8601 timestamp of when the action was created.
  *
- * All fields are optional because the API does not mark any as required.
+ * Every field is `null` when the API omits it, because the API does not mark any as required.
  *
  * @public
  */

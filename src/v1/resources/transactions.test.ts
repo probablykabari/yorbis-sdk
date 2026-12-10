@@ -1,7 +1,7 @@
 import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
+import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import { createYorbis } from "../client.js";
 import {
   acceptOfframpQuote,
   listTransactions,
@@ -12,7 +12,6 @@ import {
   walletBalanceStablecoin,
 } from "./__fixtures__/transactions.js";
 
-const yorbis = createYorbis({ clientId: "client_123", apiKey: "key_123", apiSecret: "secret_123" });
 const options = { userGuid: "user_1" };
 
 describe("getWalletBalance", () => {
@@ -258,6 +257,7 @@ describe("list", () => {
         destinationAmount: 1,
         destinationCurrency: "USD",
         beneficiaryName: "2940d1e2-aeba-496c-a14b-0349a1cad417",
+        description: null,
         providerTransactionId: "0862b06a-ece3-4402-b119-43ae41a35f8c",
         initiatedAt: "2026-06-01T10:15:17.301",
       },

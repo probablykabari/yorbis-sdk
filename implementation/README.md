@@ -160,6 +160,7 @@ src/v1/
   - Merchant fields drop the `fld_` / `col_` prefix, then become camelCase (`fld_dba_name` → `dbaName`, `col_owners` → `owners`).
   - Opaque provider objects (schema `type: object` with no `properties`) pass through unchanged as `Record<string, unknown>`. The SDK does not rename keys that the schema does not declare.
 - **Required fields:** the OpenAPI schema is the contract. A response field is required only when the schema lists it under `required`. Every other field is optional, even when every example includes it. Enums stay strict, as the schema declares them. Changes to either belong to the API author.
+  - A field that is not required is typed `field: T | null`, never `field?: T`. Its key is always present: an absent key and a JSON `null` both parse to `null` (`orNull` in `core/schemas.ts`). Callers never handle both `undefined` and `null`.
   - Exception: the envelope `data` field. A success envelope without `data` returns a `parse` error, even where the schema does not list `data` under `required`. A success response with no payload has nothing to return, and an optional `data` would make every envelope method return `T | undefined`.
 - **Per-call options:** `userGuid` (the `X-User-Guid` header) is a per-call option, because one server acts for many end users.
 - **Classes:** none. Namespaces are plain objects of functions that close over one shared transport.
@@ -167,10 +168,10 @@ src/v1/
 ## Method conventions
 
 - Signature: `method(params, options)`. Path parameters come first when they exist, e.g. `getIntent(paymentIntentId, options)`. A method without params takes `(options)` only.
-- `RequestOptions = { userGuid: string }`.
+- `RequestOptions = { userGuid: string; requestId?: string }`. `requestId` is sent as `X-Request-Id`; the transport generates a UUID when it is not set. Requests can be retried: pass the `requestId` of a failed call to retry it as the same request.
 - Bearer-auth merchant methods take `{ userGuid: string; accessToken: string }`.
 - `webhooks.register` takes `{ webhookApiKey: string }` and no `userGuid`.
-- Every method returns `Promise<Result<T, YorbisError>>`. Methods MUST NOT throw for API, network, or parse failures.
+- Every HMAC method returns `Promise<RequestResult<T>>`: a `Result<T, YorbisError>` plus `requestId`, the `X-Request-Id` that was sent, on success and on failure. `webhooks.register` sends no `X-Request-Id` and returns `Promise<Result<T, YorbisError>>`. Methods MUST NOT throw for API, network, or parse failures.
 - Enums in the schema become string-literal unions.
 
 ## Per-phase workflow

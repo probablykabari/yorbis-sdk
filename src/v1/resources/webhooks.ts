@@ -1,3 +1,4 @@
+import type { createYorbis } from "../client.js";
 import type * as z from "zod/mini";
 import type { Transport } from "../core/transport.js";
 import { WebhookRegistrationSchema, type WebhookEventTypeSchema } from "./webhooks.schemas.js";
@@ -44,7 +45,7 @@ export type RegisterWebhookParams = {
  * A webhook registration as returned by {@link createYorbis | yorbis}`.webhooks.register`.
  *
  * @remarks
- * Every field is optional, because the API schema marks none of them as required.
+ * Every field is `null` when the API omits it, because the API schema marks none of them as required.
  *
  * Fields:
  * - `webhookId` — Assigned by the API; identifies the registration.

@@ -1,7 +1,7 @@
+import { UnknownRecord } from "../core/schemas.js";
 import type { BearerRequestOptions, RequestOptions, Transport } from "../core/transport.js";
 import {
   type AddInfoParams,
-  AddInfoSchema,
   ApplePayDomainsSchema,
   type ConfigureApplePayDomainsParams,
   LegalConsentSchema,
@@ -31,29 +31,11 @@ export type {
   UploadDocumentParams,
 } from "./merchants.schemas.js";
 
-/**
- * Creates the `merchants` namespace for the Merchant Onboarding API.
- *
- * @remarks
- * Exposed as `yorbis.merchants` on the client returned by {@link createYorbis}.
- * Makes no network requests until a method is called. Every method resolves to a
- * {@link Result} and never throws for API, network or parse failures.
- *
- * @param request - The transport that signs and sends requests.
- * @returns An object with one method per Merchant Onboarding endpoint.
- * @see https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding
- * @public
- */
 export function merchants(request: Transport) {
   const applicationPath = (applicationId: string) =>
     `/api/applications/${encodeURIComponent(applicationId)}`;
   const gatewayPath = (gatewayId: string) =>
     `/api/applications/gateway/${encodeURIComponent(gatewayId)}`;
-  const bearer = (options: BearerRequestOptions) => ({
-    kind: "hmac" as const,
-    userGuid: options.userGuid,
-    accessToken: options.accessToken,
-  });
 
   return {
     /**
@@ -73,7 +55,7 @@ export function merchants(request: Transport) {
         method: "POST",
         path: "/api/merchant/applications",
         body: { json: toWireApplication(params) },
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: MerchantApplicationSchema },
       });
     },
@@ -93,7 +75,7 @@ export function merchants(request: Transport) {
       return request({
         method: "GET",
         path: applicationPath(applicationId),
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: MerchantApplicationSchema },
       });
     },
@@ -123,7 +105,7 @@ export function merchants(request: Transport) {
         path: `${applicationPath(applicationId)}/documents`,
         body: { form },
         headers: params.idempotencyKey ? { "Idempotency-Key": params.idempotencyKey } : undefined,
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: MerchantDocumentSchema },
       });
     },
@@ -147,8 +129,8 @@ export function merchants(request: Transport) {
         method: "POST",
         path: `${applicationPath(applicationId)}/info`,
         body: { json: { note: params.note } },
-        auth: bearer(options),
-        response: { kind: "envelope", schema: AddInfoSchema },
+        auth: { kind: "hmac", ...options },
+        response: { kind: "envelope", schema: UnknownRecord },
       });
     },
 
@@ -169,7 +151,7 @@ export function merchants(request: Transport) {
       return request({
         method: "GET",
         path: `${applicationPath(applicationId)}/legal-consent`,
-        auth: bearer(options),
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: LegalConsentSchema },
       });
     },
@@ -191,7 +173,7 @@ export function merchants(request: Transport) {
       return request({
         method: "POST",
         path: `${applicationPath(applicationId)}/submit`,
-        auth: bearer(options),
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: MerchantApplicationSchema },
       });
     },
@@ -213,7 +195,7 @@ export function merchants(request: Transport) {
       return request({
         method: "GET",
         path: `${applicationPath(applicationId)}/download-agreement`,
-        auth: bearer(options),
+        auth: { kind: "hmac", ...options },
         response: { kind: "binary" },
       });
     },
@@ -235,7 +217,7 @@ export function merchants(request: Transport) {
       return request({
         method: "POST",
         path: `${gatewayPath(gatewayId)}/transaction-security-key`,
-        auth: bearer(options),
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: TransactionSecurityKeySchema },
       });
     },
@@ -263,7 +245,7 @@ export function merchants(request: Transport) {
         method: "POST",
         path: `${gatewayPath(gatewayId)}/apple-pay/domains`,
         body: { json: { domains: params.domains } },
-        auth: bearer(options),
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: ApplePayDomainsSchema },
       });
     },
@@ -284,7 +266,7 @@ export function merchants(request: Transport) {
       return request({
         method: "GET",
         path: `${gatewayPath(gatewayId)}/apple-pay/domains`,
-        auth: bearer(options),
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: ApplePayDomainsSchema },
       });
     },

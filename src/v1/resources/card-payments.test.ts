@@ -1,14 +1,8 @@
 import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
+import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import { createYorbis } from "../client.js";
 import * as fixtures from "./__fixtures__/card-payments.js";
-
-const yorbis = createYorbis({
-  clientId: "client_123",
-  apiKey: "key_123",
-  apiSecret: "secret_123",
-});
 
 const options = { userGuid: "user_123" };
 
@@ -72,7 +66,9 @@ describe("listIntents", () => {
           currency: "usd",
           status: "succeeded",
           paymentMethodId: "pm_xxxxxxxxxxxx",
+          clientSecret: null,
           createdAt: "2026-06-15T10:30:00Z",
+          updatedAt: null,
         },
       ],
       total: 1,
@@ -158,7 +154,11 @@ describe("getPaymentMethod", () => {
       id: "pm_CUKd5rrnLak4nvHgoGGwL",
       type: "card",
       card: { brand: "visa", last4: "4242", expMonth: 12, expYear: 2027 },
-      billingDetails: { name: "John Doe", address: { zip: "80021", country: "US" } },
+      achDebit: null,
+      billingDetails: {
+        name: "John Doe",
+        address: { street: null, city: null, state: null, zip: "80021", country: "US" },
+      },
       createdAt: "2026-06-15T10:25:00Z",
     });
   });

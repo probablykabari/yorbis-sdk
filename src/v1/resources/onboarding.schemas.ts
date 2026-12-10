@@ -1,33 +1,34 @@
 import * as z from "zod/mini";
+import { orNull, UnknownRecord } from "../core/schemas.js";
 import type { KycDocumentUpdate, KycStatus, OnboardingInitialization } from "./onboarding.js";
 
 export const OnboardingInitializationSchema: z.ZodMiniType<OnboardingInitialization> = z.object({
-  requestId: z.optional(z.string()),
-  provider: z.optional(z.string()),
-  onboardingType: z.optional(z.string()),
-  localUserGuid: z.optional(z.string()),
-  localCompanyGuid: z.optional(z.string()),
-  status: z.optional(z.string()),
-  signedAgreementId: z.optional(z.string()),
-  providerUserId: z.optional(z.string()),
-  kycRail: z.optional(z.string()),
-  kycStatus: z.optional(z.string()),
-  kycMessage: z.optional(z.string()),
+  requestId: orNull(z.string()),
+  provider: orNull(z.string()),
+  onboardingType: orNull(z.string()),
+  localUserGuid: orNull(z.string()),
+  localCompanyGuid: orNull(z.string()),
+  status: orNull(z.string()),
+  signedAgreementId: orNull(z.string()),
+  providerUserId: orNull(z.string()),
+  kycRail: orNull(z.string()),
+  kycStatus: orNull(z.string()),
+  kycMessage: orNull(z.string()),
 });
 
-const VerificationDetail = z.optional(z.nullable(z.record(z.string(), z.unknown())));
+const VerificationDetail = orNull(UnknownRecord);
 
 export const KycStatusSchema: z.ZodMiniType<KycStatus> = z.object({
-  requestId: z.optional(z.string()),
-  providerUserId: z.optional(z.string()),
-  kycRail: z.optional(z.string()),
-  kycStatus: z.optional(z.string()),
-  kycMessage: z.optional(z.string()),
-  nextAction: z.optional(z.nullable(z.string())),
-  reviewAnswer: z.optional(z.nullable(z.string())),
-  reviewRejectType: z.optional(z.nullable(z.string())),
-  rejectReasons: z.optional(z.array(z.string())),
-  reviewComment: z.optional(z.nullable(z.string())),
+  requestId: orNull(z.string()),
+  providerUserId: orNull(z.string()),
+  kycRail: orNull(z.string()),
+  kycStatus: orNull(z.string()),
+  kycMessage: orNull(z.string()),
+  nextAction: orNull(z.string()),
+  reviewAnswer: orNull(z.string()),
+  reviewRejectType: orNull(z.string()),
+  rejectReasons: orNull(z.array(z.string())),
+  reviewComment: orNull(z.string()),
   personalInfo: VerificationDetail,
   identity: VerificationDetail,
   proofOfAddress: VerificationDetail,
@@ -35,11 +36,11 @@ export const KycStatusSchema: z.ZodMiniType<KycStatus> = z.object({
 });
 
 export const KycDocumentUpdateSchema: z.ZodMiniType<KycDocumentUpdate> = z.object({
-  hifiDocumentId: z.optional(z.string()),
-  hifiFileId: z.optional(z.string()),
-  documentUpdated: z.optional(z.boolean()),
-  submitKycStatus: z.optional(z.string()),
-  submitKycMessage: z.optional(z.string()),
-  nextAction: z.optional(z.string()),
-  message: z.optional(z.string()),
+  hifiDocumentId: orNull(z.string()),
+  hifiFileId: orNull(z.string()),
+  documentUpdated: orNull(z.boolean()),
+  submitKycStatus: orNull(z.string()),
+  submitKycMessage: orNull(z.string()),
+  nextAction: orNull(z.string()),
+  message: orNull(z.string()),
 });

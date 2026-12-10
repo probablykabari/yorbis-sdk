@@ -1,5 +1,6 @@
+import type { createYorbis } from "../client.js";
 import type { YorbisError } from "../core/errors.js";
-import type { Result } from "../core/result.js";
+import type { RequestResult, Result } from "../core/result.js";
 import type { RequestOptions, Transport } from "../core/transport.js";
 import { Beneficiary as BeneficiarySchema, BeneficiaryList, CurrencyPairs } from "./beneficiaries.schemas.js";
 
@@ -90,21 +91,21 @@ export type CreateBeneficiaryParams = {
  */
 export type Beneficiary = {
   /** Unique identifier of the beneficiary, assigned by the API. */
-  beneficiaryGuid?: string;
+  beneficiaryGuid: string | null;
   /** Name of the payee. */
-  payeeName?: string;
+  payeeName: string | null;
   /** Payout method of the beneficiary. */
-  payoutMethod?: string;
+  payoutMethod: string | null;
   /** Currency the beneficiary receives. */
-  destinationCurrency?: string;
+  destinationCurrency: string | null;
   /** Country of the destination bank. */
-  destinationCountry?: string;
+  destinationCountry: string | null;
   /** Bank account number of the beneficiary. */
-  accountNumber?: string;
+  accountNumber: string | null;
   /** Status of the beneficiary. */
-  status?: "ACTIVE" | "INACTIVE";
+  status: "ACTIVE" | "INACTIVE" | null;
   /** Creation time as a timestamp without a time zone, such as `"2026-06-01T10:00:00"`. Assigned by the API. */
-  createdAt?: string;
+  createdAt: string | null;
 };
 
 /**
@@ -114,15 +115,15 @@ export type Beneficiary = {
  */
 export type BeneficiaryListItem = {
   /** Unique identifier of the beneficiary, assigned by the API. */
-  beneficiaryId?: string;
+  beneficiaryId: string | null;
   /** Name of the beneficiary. */
-  name?: string;
+  name: string | null;
   /** Currency code of the beneficiary. */
-  currencyCode?: string;
+  currencyCode: string | null;
   /** Main bank account number of the beneficiary. */
-  mainBankAccountNumber?: string;
+  mainBankAccountNumber: string | null;
   /** Creation time as a timestamp without a time zone, such as `"2026-06-01T10:00:00"`. Assigned by the API. */
-  createdAt?: string;
+  createdAt: string | null;
 };
 
 /**
@@ -133,11 +134,11 @@ export type BeneficiaryListItem = {
  */
 export type CurrencyPair = {
   /** Currency being sent from. */
-  sourceCurrency?: string;
+  sourceCurrency: string | null;
   /** Currency the beneficiary receives. */
-  destinationCurrency?: string;
+  destinationCurrency: string | null;
   /** Country of the destination bank. */
-  destinationCountry?: string;
+  destinationCountry: string | null;
 };
 
 const PATH = "/api/v1/unified/beneficiaries";
@@ -149,15 +150,15 @@ export function beneficiaries(request: Transport) {
      *
      * @param params - The beneficiary to create.
      * @param options - Per-request options, including the user the request acts for.
-     * @returns Resolves to a `Result` holding the created {@link Beneficiary}, or a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} holding the created {@link Beneficiary}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/beneficiaries#create-beneficiary | Create Beneficiary}
      */
-    create(params: CreateBeneficiaryParams, options: RequestOptions): Promise<Result<Beneficiary, YorbisError>> {
+    create(params: CreateBeneficiaryParams, options: RequestOptions): Promise<RequestResult<Beneficiary>> {
       return request({
         method: "POST",
         path: PATH,
         body: { json: params },
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "raw", schema: BeneficiarySchema },
       });
     },
@@ -166,14 +167,14 @@ export function beneficiaries(request: Transport) {
      * Lists all beneficiaries of the user identified by `options.userGuid`.
      *
      * @param options - Per-request options, including the user the request acts for.
-     * @returns Resolves to a `Result` holding the array of {@link BeneficiaryListItem}, or a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} holding the array of {@link BeneficiaryListItem}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/beneficiaries#list-beneficiaries | List Beneficiaries}
      */
-    list(options: RequestOptions): Promise<Result<BeneficiaryListItem[], YorbisError>> {
+    list(options: RequestOptions): Promise<RequestResult<BeneficiaryListItem[]>> {
       return request({
         method: "GET",
         path: PATH,
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "raw", schema: BeneficiaryList },
       });
     },
@@ -182,14 +183,14 @@ export function beneficiaries(request: Transport) {
      * Lists the supported source and destination currency combinations for beneficiary creation.
      *
      * @param options - Per-request options, including the user the request acts for.
-     * @returns Resolves to a `Result` holding an object with the supported `currencyPairs`, or a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} holding an object with the supported `currencyPairs`, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/beneficiaries#get-supported-currency-pairs | Get Supported Currency Pairs}
      */
-    listCurrencyPairs(options: RequestOptions): Promise<Result<{ currencyPairs?: CurrencyPair[] }, YorbisError>> {
+    listCurrencyPairs(options: RequestOptions): Promise<RequestResult<{ currencyPairs: CurrencyPair[] | null }>> {
       return request({
         method: "GET",
         path: `${PATH}/currency-pairs`,
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "raw", schema: CurrencyPairs },
       });
     },

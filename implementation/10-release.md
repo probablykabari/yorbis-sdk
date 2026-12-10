@@ -6,7 +6,7 @@
 
 `src/v1/index.ts` MUST export:
 - `createYorbis`, `Yorbis`, `YorbisConfig`, `RequestOptions`, `BearerRequestOptions`
-- `Result`, `YorbisError`
+- `Result`, `RequestResult`, `YorbisError`
 - every public params type and result type from phases 01–08
 
 Nothing from `core/transport.ts`, `core/signer.ts`, or `core/envelope.ts` is public. Only the types listed above are exported.

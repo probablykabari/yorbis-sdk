@@ -1,18 +1,12 @@
 import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
+import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import { createYorbis } from "../client.js";
 import {
   createVirtualAccountResponse,
   listOnrampsResponse,
   listVirtualAccountsResponse,
 } from "./__fixtures__/virtual-accounts.js";
-
-const yorbis = createYorbis({
-  clientId: "client_123",
-  apiKey: "key_123",
-  apiSecret: "secret_123",
-});
 
 const VIRTUAL_ACCOUNTS = "/v1/unified/stablecoin/virtual-accounts";
 const ONRAMPS = "/v1/unified/stablecoin/onramps";
@@ -45,15 +39,20 @@ describe("create", () => {
     expect(result.value).toEqual({
       accountInfo: {
         id: "ede15d03-585e-5da1-ad78-671d87458a92",
+        createdAt: null,
+        updatedAt: null,
         provider: "CROSS_RIVER",
+        userId: null,
         source: { paymentRail: ["ach", "wire", "rtp"], currency: "usd" },
         destination: { chain: "POLYGON", currency: "usdc", walletAddress: "0x4cF9882a..." },
         status: "activated",
         depositInstructions: {
           bankName: "Cross River Bank",
           bankAddress: "885 Teaneck Road, Teaneck, NJ 07666",
+          beneficiary: null,
           ach: { routingNumber: "021214891", accountNumber: "321428325286" },
           wire: { routingNumber: "021214891", accountNumber: "321428325286" },
+          rtp: null,
           instruction: "Please deposit usd to the bank account provided.",
         },
       },
@@ -88,7 +87,9 @@ describe("list", () => {
         {
           id: "90330e1d-9fc3-558b-a97e-8b7f34bced37",
           createdAt: "2026-05-25T04:56:00.819Z",
+          updatedAt: null,
           provider: "CROSS_RIVER",
+          userId: null,
           source: { paymentRail: ["ach", "wire", "rtp"], currency: "usd" },
           destination: {
             chain: "POLYGON",
@@ -128,7 +129,29 @@ describe("list", () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.value).toEqual({
-      data: [{ status: "deactivated", depositInstructions: {} }],
+      count: null,
+      nextCursor: null,
+      data: [
+        {
+          id: null,
+          createdAt: null,
+          updatedAt: null,
+          provider: null,
+          userId: null,
+          source: null,
+          destination: null,
+          status: "deactivated",
+          depositInstructions: {
+            bankName: null,
+            bankAddress: null,
+            beneficiary: null,
+            ach: null,
+            wire: null,
+            rtp: null,
+            instruction: null,
+          },
+        },
+      ],
     });
   });
 });

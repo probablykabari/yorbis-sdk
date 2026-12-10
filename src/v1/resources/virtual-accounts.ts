@@ -1,5 +1,6 @@
+import type { createYorbis } from "../client.js";
 import type { YorbisError } from "../core/errors.js";
-import type { Result } from "../core/result.js";
+import type { RequestResult, Result } from "../core/result.js";
 import type { RequestOptions, Transport } from "../core/transport.js";
 import {
   CreateVirtualAccountData,
@@ -31,52 +32,52 @@ export type CreateVirtualAccountParams = {
  * Routing and account numbers for one payment rail.
  *
  * @remarks
- * The API schema marks no field as required, so every field may be absent.
+ * The API schema marks no field as required, so every field is `null` when the API omits it.
  *
  * @public
  */
 export type BankAccountDetails = {
   /** Bank routing number. */
-  routingNumber?: string;
+  routingNumber: string | null;
   /** Bank account number. */
-  accountNumber?: string;
+  accountNumber: string | null;
 };
 
 /**
  * The bank details a user deposits fiat to in order to fund a {@link VirtualAccount}.
  *
  * @remarks
- * The API schema marks no field as required, so every field may be absent.
+ * The API schema marks no field as required, so every field is `null` when the API omits it.
  *
  * @public
  */
 export type DepositInstructions = {
   /** Name of the bank that holds the account. */
-  bankName?: string;
+  bankName: string | null;
   /** Postal address of the bank. */
-  bankAddress?: string;
+  bankAddress: string | null;
   /** The account holder to name on the transfer. */
-  beneficiary?: {
+  beneficiary: {
     /** Name of the beneficiary. */
-    name?: string;
+    name: string | null;
     /** Postal address of the beneficiary. */
-    address?: string;
-  };
-  /** Details for ACH transfers. Present only when the account supports ACH. */
-  ach?: BankAccountDetails;
-  /** Details for wire transfers. Present only when the account supports wire. */
-  wire?: BankAccountDetails;
-  /** Details for RTP (real-time payments) transfers. Present only when the account supports RTP. */
-  rtp?: BankAccountDetails;
+    address: string | null;
+  } | null;
+  /** Details for ACH transfers. `null` when the account does not support ACH. */
+  ach: BankAccountDetails | null;
+  /** Details for wire transfers. `null` when the account does not support wire. */
+  wire: BankAccountDetails | null;
+  /** Details for RTP (real-time payments) transfers. `null` when the account does not support RTP. */
+  rtp: BankAccountDetails | null;
   /** Human-readable instruction for making the deposit. */
-  instruction?: string;
+  instruction: string | null;
 };
 
 /**
  * A virtual bank account that converts fiat deposits to a stablecoin.
  *
  * @remarks
- * The API schema marks no field as required, so every field may be absent.
+ * The API schema marks no field as required, so every field is `null` when the API omits it.
  * Currency values come back lowercase, for example `"usd"` and `"usdc"`.
  *
  * Values of {@link VirtualAccount.status}:
@@ -87,35 +88,35 @@ export type DepositInstructions = {
  */
 export type VirtualAccount = {
   /** The account's UUID. Assigned by the API. */
-  id?: string;
-  /** ISO 8601 date-time the account was created. Assigned by the API; omitted from the create response. */
-  createdAt?: string;
-  /** ISO 8601 date-time the account was last updated. Assigned by the API; omitted from the create response. */
-  updatedAt?: string;
+  id: string | null;
+  /** ISO 8601 date-time the account was created. Assigned by the API; `null` in the create response. */
+  createdAt: string | null;
+  /** ISO 8601 date-time the account was last updated. Assigned by the API; `null` in the create response. */
+  updatedAt: string | null;
   /** The banking provider that holds the account, such as `"CROSS_RIVER"`. */
-  provider?: string;
-  /** UUID of the user that owns the account. Omitted from the create response. */
-  userId?: string;
+  provider: string | null;
+  /** UUID of the user that owns the account. `null` in the create response. */
+  userId: string | null;
   /** The fiat side of the account. */
-  source?: {
+  source: {
     /** Payment rails the account accepts, such as `"ach"`, `"wire"` and `"rtp"`. */
-    paymentRail?: string[];
+    paymentRail: string[] | null;
     /** Fiat currency the account receives, lowercase, such as `"usd"`. */
-    currency?: string;
-  };
+    currency: string | null;
+  } | null;
   /** The stablecoin side of the account. */
-  destination?: {
+  destination: {
     /** Blockchain the stablecoin is sent on. */
-    chain?: string;
+    chain: string | null;
     /** Stablecoin the deposits are converted to, lowercase, such as `"usdc"`. */
-    currency?: string;
+    currency: string | null;
     /** Wallet address that receives the stablecoin. */
-    walletAddress?: string;
-  };
+    walletAddress: string | null;
+  } | null;
   /** Whether the account accepts deposits. */
-  status?: "activated" | "deactivated";
+  status: "activated" | "deactivated" | null;
   /** Where to send fiat to fund the account. */
-  depositInstructions?: DepositInstructions;
+  depositInstructions: DepositInstructions | null;
 };
 
 /**
@@ -124,23 +125,23 @@ export type VirtualAccount = {
  * @public
  */
 export type CreateVirtualAccountResult = {
-  /** The new virtual account, without `createdAt`, `updatedAt` and `userId`. Not marked as required by the API schema. */
-  accountInfo?: VirtualAccount;
+  /** The new virtual account, with `createdAt`, `updatedAt` and `userId` set to `null`. `null` when the API omits it. */
+  accountInfo: VirtualAccount | null;
 };
 
 /**
- * The user's virtual accounts, as returned by the list operation.
+ * The user's virtual accounts, as returned by {@link createYorbis | yorbis}`.virtualAccounts.list`.
  *
  * @remarks
- * The API schema marks no field as required, so every field may be absent.
+ * The API schema marks no field as required, so every field is `null` when the API omits it.
  *
  * @public
  */
 export type VirtualAccountList = {
   /** Number of virtual accounts in {@link VirtualAccountList.data}. */
-  count?: number;
+  count: number | null;
   /** The virtual accounts. */
-  data?: VirtualAccount[];
+  data: VirtualAccount[] | null;
   /**
    * Cursor for the next page, or `null` when there are no more results.
    *
@@ -148,22 +149,22 @@ export type VirtualAccountList = {
    * The API returns this cursor but declares no cursor parameter, so the SDK
    * method cannot request the next page.
    */
-  nextCursor?: string | null;
+  nextCursor: string | null;
 };
 
 /**
- * The user's onramp (fiat-to-stablecoin) transactions, as returned by the list operation.
+ * The user's onramp (fiat-to-stablecoin) transactions, as returned by {@link createYorbis | yorbis}`.virtualAccounts.listOnramps`.
  *
  * @remarks
- * The API schema marks no field as required, so every field may be absent.
+ * The API schema marks no field as required, so every field is `null` when the API omits it.
  *
  * @public
  */
 export type OnrampList = {
   /** Number of transactions in {@link OnrampList.records}. */
-  count?: number;
+  count: number | null;
   /** The onramp transactions. The API schema leaves them untyped, so they are returned unchanged. */
-  records?: Record<string, unknown>[];
+  records: Record<string, unknown>[] | null;
   /**
    * Cursor for the next page, or `null` when there are no more results.
    *
@@ -171,7 +172,7 @@ export type OnrampList = {
    * The API returns this cursor but declares no cursor parameter, so the SDK
    * method cannot request the next page.
    */
-  nextCursor?: string | null;
+  nextCursor: string | null;
 };
 
 const VIRTUAL_ACCOUNTS_PATH = "/api/v1/unified/stablecoin/virtual-accounts";
@@ -186,13 +187,13 @@ export function virtualAccounts(request: Transport) {
      *
      * @param params - The currencies and chain for the account.
      * @param options - The user the request acts for.
-     * @returns Resolves to a `Result` whose value is the created account, or whose error is a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} whose value is the created account, or whose error is a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/virtual-accounts#create-virtual-account | Create Virtual Account}
      */
     create(
       params: CreateVirtualAccountParams,
       options: RequestOptions,
-    ): Promise<Result<CreateVirtualAccountResult, YorbisError>> {
+    ): Promise<RequestResult<CreateVirtualAccountResult>> {
       return request({
         method: "POST",
         path: VIRTUAL_ACCOUNTS_PATH,
@@ -203,7 +204,7 @@ export function virtualAccounts(request: Transport) {
             destinationChain: params.destinationChain,
           },
         },
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: CreateVirtualAccountData },
       });
     },
@@ -215,14 +216,14 @@ export function virtualAccounts(request: Transport) {
      * Makes one `GET /api/v1/unified/stablecoin/virtual-accounts` request.
      *
      * @param options - The user the request acts for.
-     * @returns Resolves to a `Result` whose value is the user's virtual accounts, or whose error is a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} whose value is the user's virtual accounts, or whose error is a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/virtual-accounts#list-virtual-accounts | List Virtual Accounts}
      */
-    list(options: RequestOptions): Promise<Result<VirtualAccountList, YorbisError>> {
+    list(options: RequestOptions): Promise<RequestResult<VirtualAccountList>> {
       return request({
         method: "GET",
         path: VIRTUAL_ACCOUNTS_PATH,
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: VirtualAccountListData },
       });
     },
@@ -234,14 +235,14 @@ export function virtualAccounts(request: Transport) {
      * Makes one `GET /api/v1/unified/stablecoin/onramps` request.
      *
      * @param options - The user the request acts for.
-     * @returns Resolves to a `Result` whose value is the user's onramp transactions, or whose error is a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} whose value is the user's onramp transactions, or whose error is a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/virtual-accounts#list-onramp-transactions | List Onramp Transactions}
      */
-    listOnramps(options: RequestOptions): Promise<Result<OnrampList, YorbisError>> {
+    listOnramps(options: RequestOptions): Promise<RequestResult<OnrampList>> {
       return request({
         method: "GET",
         path: "/api/v1/unified/stablecoin/onramps",
-        auth: { kind: "hmac", userGuid: options.userGuid },
+        auth: { kind: "hmac", ...options },
         response: { kind: "envelope", schema: OnrampListData },
       });
     },

@@ -1,4 +1,5 @@
 import * as z from "zod/mini";
+import { orNull } from "../core/schemas.js";
 
 const WEBHOOK_EVENT_TYPES = [
   "application.approved",
@@ -40,11 +41,11 @@ const WEBHOOK_EVENT_TYPES = [
 export const WebhookEventTypeSchema = z.enum(WEBHOOK_EVENT_TYPES);
 
 export const WebhookRegistrationSchema = z.object({
-  webhookId: z.optional(z.string()),
-  endpointUrl: z.optional(z.string()),
+  webhookId: orNull(z.string()),
+  endpointUrl: orNull(z.string()),
   // Unknown event types must still parse: the API can add types before the SDK does.
-  eventTypes: z.optional(z.array(z.string())),
-  status: z.optional(z.enum(["ACTIVE", "INACTIVE"])),
-  createdAt: z.optional(z.string()),
-  updatedAt: z.optional(z.string()),
+  eventTypes: orNull(z.array(z.string())),
+  status: orNull(z.enum(["ACTIVE", "INACTIVE"])),
+  createdAt: orNull(z.string()),
+  updatedAt: orNull(z.string()),
 });

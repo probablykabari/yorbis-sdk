@@ -1,4 +1,5 @@
 import * as z from "zod/mini";
+import { UnknownRecord, orNull } from "../core/schemas.js";
 import type {
   CreateVirtualAccountResult,
   OnrampList,
@@ -7,57 +8,57 @@ import type {
 } from "./virtual-accounts.js";
 
 const BankAccount = z.object({
-  routingNumber: z.optional(z.string()),
-  accountNumber: z.optional(z.string()),
+  routingNumber: orNull(z.string()),
+  accountNumber: orNull(z.string()),
 });
 
 const VirtualAccountSchema = z.object({
-  id: z.optional(z.string()),
-  createdAt: z.optional(z.string()),
-  updatedAt: z.optional(z.string()),
-  provider: z.optional(z.string()),
-  userId: z.optional(z.string()),
-  source: z.optional(
+  id: orNull(z.string()),
+  createdAt: orNull(z.string()),
+  updatedAt: orNull(z.string()),
+  provider: orNull(z.string()),
+  userId: orNull(z.string()),
+  source: orNull(
     z.object({
-      paymentRail: z.optional(z.array(z.string())),
-      currency: z.optional(z.string()),
+      paymentRail: orNull(z.array(z.string())),
+      currency: orNull(z.string()),
     }),
   ),
-  destination: z.optional(
+  destination: orNull(
     z.object({
-      chain: z.optional(z.string()),
-      currency: z.optional(z.string()),
-      walletAddress: z.optional(z.string()),
+      chain: orNull(z.string()),
+      currency: orNull(z.string()),
+      walletAddress: orNull(z.string()),
     }),
   ),
-  status: z.optional(z.enum(["activated", "deactivated"])),
-  depositInstructions: z.optional(
+  status: orNull(z.enum(["activated", "deactivated"])),
+  depositInstructions: orNull(
     z.object({
-      bankName: z.optional(z.string()),
-      bankAddress: z.optional(z.string()),
-      beneficiary: z.optional(
-        z.object({ name: z.optional(z.string()), address: z.optional(z.string()) }),
+      bankName: orNull(z.string()),
+      bankAddress: orNull(z.string()),
+      beneficiary: orNull(
+        z.object({ name: orNull(z.string()), address: orNull(z.string()) }),
       ),
-      ach: z.optional(BankAccount),
-      wire: z.optional(BankAccount),
-      rtp: z.optional(BankAccount),
-      instruction: z.optional(z.string()),
+      ach: orNull(BankAccount),
+      wire: orNull(BankAccount),
+      rtp: orNull(BankAccount),
+      instruction: orNull(z.string()),
     }),
   ),
 }) satisfies z.ZodMiniType<VirtualAccount>;
 
 export const CreateVirtualAccountData = z.object({
-  accountInfo: z.optional(VirtualAccountSchema),
+  accountInfo: orNull(VirtualAccountSchema),
 }) satisfies z.ZodMiniType<CreateVirtualAccountResult>;
 
 export const VirtualAccountListData = z.object({
-  count: z.optional(z.number()),
-  data: z.optional(z.array(VirtualAccountSchema)),
-  nextCursor: z.optional(z.nullable(z.string())),
+  count: orNull(z.number()),
+  data: orNull(z.array(VirtualAccountSchema)),
+  nextCursor: orNull(z.string()),
 }) satisfies z.ZodMiniType<VirtualAccountList>;
 
 export const OnrampListData = z.object({
-  count: z.optional(z.number()),
-  records: z.optional(z.array(z.record(z.string(), z.unknown()))),
-  nextCursor: z.optional(z.nullable(z.string())),
+  count: orNull(z.number()),
+  records: orNull(z.array(UnknownRecord)),
+  nextCursor: orNull(z.string()),
 }) satisfies z.ZodMiniType<OnrampList>;

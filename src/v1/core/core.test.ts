@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import * as z from "zod/mini";
 import { server, yorbisApi } from "../../test-helpers/server.js";
 import { createYorbis } from "../client.js";
+import { orNull } from "./schemas.js";
 import { sign } from "./signer.js";
 import { createTransport, type YorbisConfig } from "./transport.js";
 
@@ -86,8 +87,8 @@ describe("request headers", () => {
       response: { kind: "raw", schema: Pong },
     });
 
-    expect(result).toEqual({ ok: true, value: { pong: true } });
     const req = received(captured);
+    expect(result).toEqual({ ok: true, value: { pong: true }, requestId: req.headers.get("X-Request-Id") });
     expect(req.headers.get("X-Client-Id")).toBe("client_123");
     expect(req.headers.get("X-API-Key")).toBe("key_123");
     expect(req.headers.get("X-User-Guid")).toBe("user_1");
@@ -136,6 +137,36 @@ describe("request headers", () => {
     expect(req.headers.get("Authorization")).toBe("Bearer jwt_abc");
     expect(req.headers.get("X-Signature")).not.toBeNull();
     expect(req.headers.get("X-User-Guid")).toBe("user_1");
+  });
+
+  it("sends the caller's request ID and returns it", async () => {
+    const captured = capture("get");
+    const request = createTransport(config);
+
+    const result = await request({
+      method: "GET",
+      path: PATH,
+      auth: { kind: "hmac", userGuid: "user_1", requestId: "req_retry_1" },
+      response: { kind: "raw", schema: Pong },
+    });
+
+    expect(received(captured).headers.get("X-Request-Id")).toBe("req_retry_1");
+    expect(result.requestId).toBe("req_retry_1");
+  });
+
+  it("returns the sent request ID with an error", async () => {
+    const captured = capture("get", () => HttpResponse.json({ message: "Conflict" }, { status: 409 }));
+    const request = createTransport(config);
+
+    const result = await request({
+      method: "GET",
+      path: PATH,
+      auth: { kind: "hmac", userGuid: "user_1" },
+      response: { kind: "raw", schema: Pong },
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.requestId).toBe(received(captured).headers.get("X-Request-Id"));
   });
 
   it("sends only Authorization for webhook auth", async () => {
@@ -253,6 +284,7 @@ describe("errors", () => {
         message: `Failed with ${httpStatus}`,
         body,
       },
+      requestId: expect.any(String),
     });
   });
 
@@ -302,7 +334,7 @@ describe("errors", () => {
       response: { kind: "envelope", schema: Pong },
     });
 
-    expect(result).toMatchObject({ ok: false, error: { type: "network" } });
+    expect(result).toMatchObject({ ok: false, error: { type: "network" }, requestId: expect.any(String) });
   });
 
   it("maps a body that fails the schema to a parse error with issues", async () => {
@@ -339,7 +371,7 @@ describe("success responses", () => {
       response: { kind: "envelope", schema: Pong },
     });
 
-    expect(result).toEqual({ ok: true, value: { pong: true } });
+    expect(result).toEqual({ ok: true, value: { pong: true }, requestId: expect.any(String) });
   });
 
   it("returns a raw body", async () => {
@@ -353,7 +385,7 @@ describe("success responses", () => {
       response: { kind: "raw", schema: Pong },
     });
 
-    expect(result).toEqual({ ok: true, value: { pong: true } });
+    expect(result).toEqual({ ok: true, value: { pong: true }, requestId: expect.any(String) });
   });
 
   it("returns binary bytes", async () => {
@@ -459,5 +491,13 @@ describe("createYorbis", () => {
       "virtualAccounts",
       "webhooks",
     ]);
+  });
+});
+
+describe("orNull", () => {
+  it("parses an absent or null field to null and keeps a present value", () => {
+    const schema = z.object({ a: orNull(z.string()), b: orNull(z.string()), c: orNull(z.string()) });
+
+    expect(schema.parse({ b: null, c: "x" })).toStrictEqual({ a: null, b: null, c: "x" });
   });
 });

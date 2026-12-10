@@ -1,7 +1,7 @@
 import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
+import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import { createYorbis } from "../client.js";
 import {
   getKycStatusRequest,
   getKycStatusResponse,
@@ -11,8 +11,6 @@ import {
   updateKycDocumentRequest,
   updateKycDocumentResponse,
 } from "./__fixtures__/onboarding.js";
-
-const yorbis = createYorbis({ clientId: "client_123", apiKey: "key_123", apiSecret: "secret_123" });
 
 type Captured = { headers: Headers; body: unknown };
 
@@ -27,6 +25,8 @@ function mockPost(path: string, response: object) {
   return captured;
 }
 
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 function received(captured: Captured[]) {
   expect(captured).toHaveLength(1);
   return captured[0]!;
@@ -34,7 +34,6 @@ function received(captured: Captured[]) {
 
 describe("initialize", () => {
   const expected = {
-    requestId: "550e8400-e29b-41d4-a716-446655440000",
     provider: "HIFI",
     onboardingType: "INDIVIDUAL",
     localUserGuid: "usr_xxxxxxxxxxxx",
@@ -54,8 +53,8 @@ describe("initialize", () => {
 
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.value).toEqual(expected);
     const request = received(captured);
+    expect(result.value).toEqual({ ...expected, requestId: "550e8400-e29b-41d4-a716-446655440000" });
     expect(request.body).toEqual(initializeIndividualRequest);
     expect(request.headers.get("X-User-Guid")).toBe("usr_operator");
   });
@@ -67,8 +66,8 @@ describe("initialize", () => {
 
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.value).toEqual(expected);
     const request = received(captured);
+    expect(result.value).toEqual({ ...expected, requestId: "550e8400-e29b-41d4-a716-446655440000" });
     expect(request.body).toEqual(initializeBusinessRequest);
     expect(request.body).toMatchObject({
       user: { address: { addressLine1: "100 Market St", stateProvinceRegion: "US-CA" } },
@@ -80,6 +79,7 @@ describe("initialize", () => {
     });
     expect(request.headers.get("X-User-Guid")).toBe("usr_operator");
   });
+
 });
 
 describe("getKycStatus", () => {
@@ -90,6 +90,7 @@ describe("getKycStatus", () => {
 
     expect(result.ok).toBe(true);
     if (!result.ok) return;
+    const request = received(captured);
     expect(result.value).toEqual({
       requestId: "550e8400-e29b-41d4-a716-446655440000",
       providerUserId: "hifi_usr_xxxxxxxxxxxx",
@@ -101,15 +102,19 @@ describe("getKycStatus", () => {
       reviewRejectType: null,
       rejectReasons: [],
       reviewComment: null,
+      personalInfo: null,
+      identity: null,
+      proofOfAddress: null,
+      questionnaire: null,
     });
     expect(result.value.nextAction).toBeNull();
     expect(result.value.reviewRejectType).toBeNull();
     expect(result.value.reviewComment).toBeNull();
     expect(result.value.rejectReasons).toEqual([]);
-    const request = received(captured);
     expect(request.body).toEqual({ userGuid: "usr_xxxxxxxxxxxx" });
     expect(request.headers.get("X-User-Guid")).toBe("usr_operator");
   });
+
 });
 
 describe("updateKycDocument", () => {
@@ -120,6 +125,7 @@ describe("updateKycDocument", () => {
 
     expect(result.ok).toBe(true);
     if (!result.ok) return;
+    const request = received(captured);
     expect(result.value).toEqual({
       hifiDocumentId: "doc_xxxxxxxxxxxx",
       hifiFileId: "file_xxxxxxxxxxxx",
@@ -129,8 +135,8 @@ describe("updateKycDocument", () => {
       nextAction: "AWAIT_REVIEW",
       message: "Document updated and KYC submitted for review",
     });
-    const request = received(captured);
     expect(request.body).toEqual(updateKycDocumentRequest);
     expect(request.headers.get("X-User-Guid")).toBe("usr_operator");
   });
+
 });

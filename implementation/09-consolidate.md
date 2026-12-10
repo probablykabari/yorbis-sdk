@@ -47,3 +47,26 @@ Launch a tsdoc subagent (`general-purpose`, `model: "sonnet"`) over the files th
 - `pnpm test --run` and `pnpm typecheck` pass.
 - No test assertion changed.
 - The public exports of `src/v1/index.ts` are the same as before this phase. To check this, compare the emitted `dist/v1/index.d.ts` before and after.
+
+## Decisions
+
+| Pattern | Decision | Reason |
+|---|---|---|
+| `z.record(z.string(), z.unknown())` pass-through schema (`Opaque`, `OpaqueReportSchema`, `AddInfoSchema`, 3 inline copies) | Extract | One schema, `UnknownRecord`, in `core/schemas.ts` replaces 6 copies and the unclear name `Opaque`. |
+| `createYorbis({ clientId: "client_123", … })` in every resource test | Extract | Setup only. `src/test-helpers/client.ts` exports one `yorbis` client. `environment: "sandbox"` is the default, so the client is the same. |
+| Response schemas that no type checks (`Beneficiary`, merchants `MerchantDocument`, `LegalConsent`, `TransactionSecurityKey`, `ApplePayDomains`) | Link | Add `satisfies z.ZodMiniType<T>`. No emitted type changes; the type checker now catches drift. |
+| `auth: { kind: "hmac", userGuid }` (18 copies, plus the `auth` and `bearer` closures) | Extract | `HmacAuth` takes `RequestOptions`, so every call passes `auth: { kind: "hmac", ...options }` and the closures are removed. This also forwards `requestId`. |
+| Path-param encoding | Leave | Every path param already uses `encodeURIComponent`. |
+| Hand-written snake_case → camelCase response transforms | Leave | README rule: per-field mapping keeps the output types exact. |
+| Keys set to `undefined` by those transforms | Change (user decision) | Every response field that is not required is `T \| null` through `orNull` in `core/schemas.ts`. Behavior change. |
+| `X-Request-Id` | Change (user decision) | `RequestOptions.requestId` sets the header. Every HMAC method returns `RequestResult<T>` with the `requestId` that was sent, on success and on failure. Behavior change. |
+| Request mappers (`renameKeys`, `toProcessPaymentWire`, card-payments inline body) | Leave | A shared mapper needs a table as long as the mapping. No code removed. |
+| `Chain` enum | Leave | Two copies, and the virtual-accounts copy is a request-only union. |
+| `{ count, data \| records, nextCursor }` list pages | Leave | Both copies are in one file. The other list shapes differ. |
+| Bank details, addresses, `ACTIVE \| INACTIVE` | Leave | The shapes differ per tag, or the copy is one line. |
+| One public-type style for all tags (hand-written vs `z.output`) | Leave | It rewrites the public types of 4 tags. No code removed. |
+| `WebhookRequestOptions` | Leave | Different shape from `RequestOptions`; one user. |
+| Request-capture resolvers in tests | Leave | The assertions read local variables (`body`, `headers`). A shared helper changes the assertion text. |
+| `expect(result.ok).toBe(true); if (!result.ok) return;` | Leave | It is an assertion. |
+| Envelope fixtures | Leave | Fixtures stay verbatim copies of the docs. |
+| Broken or unimported `{@link}` targets, `@public` on unexported factories | Docs | Step 4 fixes them. |

@@ -9,7 +9,7 @@
 
 export { createYorbis, type Yorbis } from "./client.js";
 export type { YorbisError } from "./core/errors.js";
-export type { Result } from "./core/result.js";
+export type { RequestResult, Result } from "./core/result.js";
 export type { BearerRequestOptions, RequestOptions, YorbisConfig } from "./core/transport.js";
 export type * from "./resources/beneficiaries.js";
 export type * from "./resources/card-payments.js";

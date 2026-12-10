@@ -8,7 +8,9 @@
   "scripts": {
     "test": "vitest",
     "typecheck": "tsc",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "docs:dev": "pnpm --filter @deck/yorbis-sdk-docs dev",
+    "docs:build": "pnpm --filter @deck/yorbis-sdk-docs build"
   },
   "keywords": [],
   "author": "",

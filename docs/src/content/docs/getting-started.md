@@ -1,0 +1,80 @@
+---
+title: Getting started
+description: Install the SDK, create a client and handle results.
+---
+
+## Install
+
+```sh
+pnpm add @deck/yorbis-sdk
+```
+
+## Create a client
+
+```ts
+import { createYorbis } from "@deck/yorbis-sdk/v1";
+
+const yorbis = createYorbis({
+  clientId: process.env.YORBIS_CLIENT_ID!,
+  apiKey: process.env.YORBIS_API_KEY!,
+  apiSecret: process.env.YORBIS_API_SECRET!,
+  environment: "sandbox",
+});
+```
+
+`environment` is `"sandbox"` by default. Set `baseUrl` to send requests to a proxy or mock server. The client signs every request with `apiSecret` and never sends the secret.
+
+The client groups methods by resource:
+
+| Property | Resource |
+|---|---|
+| `beneficiaries` | Beneficiaries and supported currency pairs |
+| `transactions` | Wallet balance, transfers and off-ramp quotes |
+| `virtualAccounts` | Virtual accounts and on-ramps |
+| `cardPayments` | Payment intents and payment methods |
+| `onboarding` | User onboarding and KYC |
+| `webhooks` | Webhook registration |
+| `merchants` | Merchant applications |
+| `payments` | Online payments and reports |
+
+## Handle results
+
+Methods do not throw. Each method returns a `Result`: check `ok` before you read `value`.
+
+```ts
+const result = await yorbis.beneficiaries.list({ userGuid: "..." });
+
+if (!result.ok) {
+  switch (result.error.type) {
+    case "api":
+      console.error(result.error.status, result.error.message);
+      break;
+    case "network":
+    case "parse":
+      console.error(result.error);
+      break;
+  }
+  return;
+}
+
+console.log(result.value);
+```
+
+`YorbisError` has three variants:
+
+- `api` — the API returned an error response.
+- `network` — the request did not complete.
+- `parse` — the response did not match the expected shape.
+
+## Retry a request
+
+Signed methods also return `requestId`, on success and on failure. To retry a failed call as the same request, pass it back as the `requestId` option:
+
+```ts
+const retry = await yorbis.beneficiaries.list({
+  userGuid: "...",
+  requestId: result.requestId,
+});
+```
+
+See the [API reference](/yorbis-sdk/api/readme/) for every method and type.

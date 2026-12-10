@@ -1,5 +1,7 @@
 import type { createYorbis } from "../client.js";
 import type * as z from "zod/mini";
+import type { YorbisError } from "../core/errors.js";
+import type { Result } from "../core/result.js";
 import type { Transport } from "../core/transport.js";
 import { WebhookRegistrationSchema, type WebhookEventTypeSchema } from "./webhooks.schemas.js";
 
@@ -82,8 +84,9 @@ export function webhooks(request: Transport) {
      *
      * @param params - The endpoint URL and event types to subscribe to.
      * @param options - The webhook API key for this request.
-     * @returns Resolves to a `Result` holding the {@link WebhookRegistration} on success, or a
-     * `YorbisError` on failure. API, network and response-parse failures are returned, not thrown.
+     * @returns Resolves to a {@link Result} holding the {@link WebhookRegistration} on success, or a
+     * {@link YorbisError} on failure. API, network and response-parse failures are returned, not thrown.
+     * Unlike the signed methods, the result carries no `requestId`.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/webhooks#register-webhook-endpoint | Register webhook endpoint}
      */
     register(params: RegisterWebhookParams, options: WebhookRequestOptions) {

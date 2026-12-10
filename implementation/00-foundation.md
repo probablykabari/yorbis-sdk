@@ -31,9 +31,9 @@ Add no `map` / `andThen` helpers until two real callers need one.
 
 | `type` | When | Fields |
 |---|---|---|
-| `"api"` | The response status is not 2xx, or a 2xx envelope has `success: false` | `status: number` (HTTP status), `httpStatus?: string` (e.g. `BAD_REQUEST`), `code?: string`, `message: string`, `body: unknown` |
+| `"api"` | The response status is not 2xx, or a 2xx envelope has `success: false` | `status: number` (HTTP status), `httpStatus: string | null` (e.g. `BAD_REQUEST`), `code: string | null`, `message: string`, `body: unknown` |
 | `"network"` | `fetch` rejected | `message: string`, `cause: unknown` |
-| `"parse"` | The body is not JSON, or zod rejected it | `message: string`, `issues?: z.core.$ZodIssue[]`, `body: unknown` |
+| `"parse"` | The body is not JSON, or zod rejected it | `message: string`, `issues: z.core.$ZodIssue[] | null`, `body: unknown` |
 
 The source of `"api"` errors is the documented error envelope:
 

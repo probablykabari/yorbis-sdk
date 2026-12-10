@@ -1,4 +1,5 @@
 import type { createYorbis } from "../client.js";
+import type { YorbisError } from "../core/errors.js";
 import type { RequestResult } from "../core/result.js";
 import type { RequestOptions, Transport } from "../core/transport.js";
 import { KycDocumentUpdateSchema, KycStatusSchema, OnboardingInitializationSchema } from "./onboarding.schemas.js";
@@ -422,7 +423,7 @@ export function onboarding(request: Transport) {
      *
      * @param params - The onboarding type and the user, and for a business the business profile.
      * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header and an optional `requestId` sent as `X-Request-Id`. A UUID is generated when `requestId` is not set.
-     * @returns Resolves to a {@link RequestResult} holding the {@link OnboardingInitialization} on success.
+     * @returns Resolves to a {@link RequestResult} holding the {@link OnboardingInitialization}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/unified-onboarding#initialize-external-onboarding | Initialize External Onboarding}
      * @see {@link https://dev.unified.yorbisapp.com/docs/onboarding/overview | Onboarding overview}
      */
@@ -448,7 +449,7 @@ export function onboarding(request: Transport) {
      *
      * @param params - The user whose KYC status is checked.
      * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header and an optional `requestId` sent as `X-Request-Id`. A UUID is generated when `requestId` is not set.
-     * @returns Resolves to a {@link RequestResult} holding the {@link KycStatus} on success.
+     * @returns Resolves to a {@link RequestResult} holding the {@link KycStatus}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/unified-onboarding#get-kyc-status | Get KYC Status}
      */
     getKycStatus: (params: GetKycStatusParams, options: RequestOptions) =>
@@ -475,7 +476,7 @@ export function onboarding(request: Transport) {
      *
      * @param params - The document to update, its Base64-encoded content and metadata.
      * @param options - Per-request options, including the `userGuid` sent as the `X-User-Guid` header and an optional `requestId` sent as `X-Request-Id`. A UUID is generated when `requestId` is not set.
-     * @returns Resolves to a {@link RequestResult} holding the {@link KycDocumentUpdate} on success.
+     * @returns Resolves to a {@link RequestResult} holding the {@link KycDocumentUpdate}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/unified-onboarding#update-kyc-document | Update KYC Document}
      */
     updateKycDocument: (params: UpdateKycDocumentParams, options: RequestOptions) =>

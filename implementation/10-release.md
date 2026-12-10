@@ -23,42 +23,42 @@ Tick each row when the method exists, has a test, and has an `@see` doc link.
 
 | # | operationId | SDK method | Done |
 |---|---|---|---|
-| 1 | createBeneficiary | `beneficiaries.create` | [ ] |
-| 2 | listBeneficiaries | `beneficiaries.list` | [ ] |
-| 3 | getSupportedCurrencyPairs | `beneficiaries.listCurrencyPairs` | [ ] |
-| 4 | getWalletBalance | `transactions.getWalletBalance` | [ ] |
-| 5 | prepareTransaction | `transactions.prepare` | [ ] |
-| 6 | submitTransaction | `transactions.submit` | [ ] |
-| 7 | acceptOfframpQuote | `transactions.acceptOfframpQuote` | [ ] |
-| 8 | listTransactions | `transactions.list` | [ ] |
-| 9 | createVirtualAccount | `virtualAccounts.create` | [ ] |
-| 10 | listVirtualAccounts | `virtualAccounts.list` | [ ] |
-| 11 | listOnramps | `virtualAccounts.listOnramps` | [ ] |
-| 12 | createPaymentIntent | `cardPayments.createIntent` | [ ] |
-| 13 | listPaymentIntents | `cardPayments.listIntents` | [ ] |
-| 14 | getPaymentIntent | `cardPayments.getIntent` | [ ] |
-| 15 | getPaymentMethod | `cardPayments.getPaymentMethod` | [ ] |
-| 16 | initializeOnboarding | `onboarding.initialize` | [ ] |
-| 17 | getKycStatus | `onboarding.getKycStatus` | [ ] |
-| 18 | updateKycDocument | `onboarding.updateKycDocument` | [ ] |
-| 19 | registerWebhook | `webhooks.register` | [ ] |
-| 20 | createMerchantApplication | `merchants.create` | [ ] |
-| 21 | getApplicationDetails | `merchants.get` | [ ] |
-| 22 | uploadApplicationDocument | `merchants.uploadDocument` | [ ] |
-| 23 | addApplicationInfo | `merchants.addInfo` | [ ] |
-| 24 | getLegalConsentUrl | `merchants.getLegalConsentUrl` | [ ] |
-| 25 | submitMerchantApplication | `merchants.submit` | [ ] |
-| 26 | downloadAgreementPdf | `merchants.downloadAgreement` | [ ] |
-| 27 | generateTransactionSecurityKey | `merchants.generateTransactionSecurityKey` | [ ] |
-| 28 | configureApplePayDomains | `merchants.configureApplePayDomains` | [ ] |
-| 29 | getApplePayDomains | `merchants.getApplePayDomains` | [ ] |
-| 30 | processMerchantPayment | `payments.process` | [ ] |
-| 31 | getMerchantPaymentDetails | `payments.get` | [ ] |
-| 32 | getTransactionReport | `payments.transactionReport` | [ ] |
-| 33 | getBillingReport | `payments.billingReport` | [ ] |
-| 34 | getCommissionReport | `payments.commissionReport` | [ ] |
-| 35 | voidMerchantPayment | `payments.void` | [ ] |
-| 36 | refundMerchantPayment | `payments.refund` | [ ] |
+| 1 | createBeneficiary | `beneficiaries.create` | [x] |
+| 2 | listBeneficiaries | `beneficiaries.list` | [x] |
+| 3 | getSupportedCurrencyPairs | `beneficiaries.listCurrencyPairs` | [x] |
+| 4 | getWalletBalance | `transactions.getWalletBalance` | [x] |
+| 5 | prepareTransaction | `transactions.prepare` | [x] |
+| 6 | submitTransaction | `transactions.submit` | [x] |
+| 7 | acceptOfframpQuote | `transactions.acceptOfframpQuote` | [x] |
+| 8 | listTransactions | `transactions.list` | [x] |
+| 9 | createVirtualAccount | `virtualAccounts.create` | [x] |
+| 10 | listVirtualAccounts | `virtualAccounts.list` | [x] |
+| 11 | listOnramps | `virtualAccounts.listOnramps` | [x] |
+| 12 | createPaymentIntent | `cardPayments.createIntent` | [x] |
+| 13 | listPaymentIntents | `cardPayments.listIntents` | [x] |
+| 14 | getPaymentIntent | `cardPayments.getIntent` | [x] |
+| 15 | getPaymentMethod | `cardPayments.getPaymentMethod` | [x] |
+| 16 | initializeOnboarding | `onboarding.initialize` | [x] |
+| 17 | getKycStatus | `onboarding.getKycStatus` | [x] |
+| 18 | updateKycDocument | `onboarding.updateKycDocument` | [x] |
+| 19 | registerWebhook | `webhooks.register` | [x] |
+| 20 | createMerchantApplication | `merchants.create` | [x] |
+| 21 | getApplicationDetails | `merchants.get` | [x] |
+| 22 | uploadApplicationDocument | `merchants.uploadDocument` | [x] |
+| 23 | addApplicationInfo | `merchants.addInfo` | [x] |
+| 24 | getLegalConsentUrl | `merchants.getLegalConsentUrl` | [x] |
+| 25 | submitMerchantApplication | `merchants.submit` | [x] |
+| 26 | downloadAgreementPdf | `merchants.downloadAgreement` | [x] |
+| 27 | generateTransactionSecurityKey | `merchants.generateTransactionSecurityKey` | [x] |
+| 28 | configureApplePayDomains | `merchants.configureApplePayDomains` | [x] |
+| 29 | getApplePayDomains | `merchants.getApplePayDomains` | [x] |
+| 30 | processMerchantPayment | `payments.process` | [x] |
+| 31 | getMerchantPaymentDetails | `payments.get` | [x] |
+| 32 | getTransactionReport | `payments.transactionReport` | [x] |
+| 33 | getBillingReport | `payments.billingReport` | [x] |
+| 34 | getCommissionReport | `payments.commissionReport` | [x] |
+| 35 | voidMerchantPayment | `payments.void` | [x] |
+| 36 | refundMerchantPayment | `payments.refund` | [x] |
 
 ## Final docs pass (tsdoc subagent)
 

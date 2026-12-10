@@ -280,7 +280,7 @@ describe("errors", () => {
         type: "api",
         status,
         httpStatus,
-        code: undefined,
+        code: null,
         message: `Failed with ${httpStatus}`,
         body,
       },
@@ -301,7 +301,7 @@ describe("errors", () => {
 
     expect(result).toMatchObject({
       ok: false,
-      error: { type: "api", status: 502, message: "Bad Gateway from proxy" },
+      error: { type: "api", status: 502, httpStatus: null, code: null, message: "Bad Gateway from proxy" },
     });
   });
 
@@ -319,7 +319,7 @@ describe("errors", () => {
 
     expect(result).toMatchObject({
       ok: false,
-      error: { type: "api", status: 200, code: "E_DECLINED", message: "Card declined", body },
+      error: { type: "api", status: 200, httpStatus: null, code: "E_DECLINED", message: "Card declined", body },
     });
   });
 

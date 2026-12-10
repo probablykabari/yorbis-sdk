@@ -108,7 +108,7 @@ Local helpers in this phase that look shared with other tags. Phase 09 reads thi
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
 
 - No response schema in this tag declares `required`, so every response field is optional, at every nesting level (README rule: a response field is required only when the schema lists it under `required`). Enums stay strict: an unknown `chain` or `transaction_type` value gives a `parse` error. The schema marks `stablecoin`, `fiat` and `TransactionListItem.description` as nullable, so they are also nullable.
-- When a field is missing on the wire, the camelCase transform of `submit` and `list` still sets its key, with the value `undefined`.
+- When a field is missing on the wire, it parses to `null` (phase 09 `null` rule).
 - `SubmitTransactionRequest.destination` and `.source` are typed objects in the schema (`{ walletAddress, currency, accountId }` and `{ amount, currency, chain }`), not opaque. The SDK types them with optional fields. Their wire names are already camelCase, so `submit` sends `params` unchanged.
 - `submit` response `data.payment_type` is a plain `string` in the schema, not the `OFFRAMP | CRYPTO_TRANSFER` enum of the request. The SDK keeps `string`.
 - The `submit` example has the same value in `provider_transaction_id` and `transfer_id`. The docs do not say whether they always match.

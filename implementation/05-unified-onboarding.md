@@ -92,7 +92,7 @@ Local helpers in this phase that look shared with other tags. Phase 09 reads thi
 
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
 
-- The three response `data` schemas declare no `required` fields, so every response field is optional (README rule: a response field is required only when the schema lists it under `required`). This overrides the field lists above, which read as required. Nullable fields are `?: T | null`.
+- The three response `data` schemas declare no `required` fields, so every response field is optional (README rule: a response field is required only when the schema lists it under `required`). This overrides the field lists above, which read as required. Phase 09: every such field is typed `T | null`; an absent key parses to `null`.
 - The `getKycStatus` example envelope omits `personalInfo`, `identity`, `proofOfAddress`, and `questionnaire`.
 - `KycDocument.file` is "Base64-encoded file content or file URL". `UpdateKycDocumentRequest.file` is "Base64-encoded file content", but its example is a `data:` URL (`data:image/png;base64,...`). The SDK passes both through unchanged.
 - The `initialize` example response has `onboardingType: "INDIVIDUAL"` and a non-empty `localCompanyGuid`. The docs do not say whether `localCompanyGuid` is present for INDIVIDUAL onboarding. The SDK types it as optional.

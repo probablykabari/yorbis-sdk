@@ -1,13 +1,20 @@
+import type { YorbisError } from "../core/errors.js";
+import type { RequestResult } from "../core/result.js";
 import { UnknownRecord } from "../core/schemas.js";
 import type { BearerRequestOptions, RequestOptions, Transport } from "../core/transport.js";
 import {
   type AddInfoParams,
+  type ApplePayDomains,
   ApplePayDomainsSchema,
   type ConfigureApplePayDomainsParams,
+  type LegalConsent,
   LegalConsentSchema,
+  type MerchantApplication,
   type MerchantApplicationParams,
   MerchantApplicationSchema,
+  type MerchantDocument,
   MerchantDocumentSchema,
+  type TransactionSecurityKey,
   TransactionSecurityKeySchema,
   toWireApplication,
   type UploadDocumentParams,
@@ -47,7 +54,7 @@ export function merchants(request: Transport) {
      *
      * @param params - The business, ownership, processing and bank details.
      * @param options - Per-request options.
-     * @returns Resolves to the created application.
+     * @returns Resolves to a {@link RequestResult} holding the created {@link MerchantApplication}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#create-merchant-application | Create Merchant Application}
      */
     create(params: MerchantApplicationParams, options: RequestOptions) {
@@ -68,7 +75,7 @@ export function merchants(request: Transport) {
      *
      * @param applicationId - The ID of the application, such as `app_b5e16f2e4bd1fb80`.
      * @param options - Per-request options.
-     * @returns Resolves to the application.
+     * @returns Resolves to a {@link RequestResult} holding the {@link MerchantApplication}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#retrieve-application-details | Retrieve Application Details}
      */
     get(applicationId: string, options: RequestOptions) {
@@ -93,7 +100,7 @@ export function merchants(request: Transport) {
      * @param applicationId - The ID of the application.
      * @param params - The document type, the file and an optional idempotency key.
      * @param options - Per-request options.
-     * @returns Resolves to the uploaded document's ID, type and file name.
+     * @returns Resolves to a {@link RequestResult} holding the uploaded {@link MerchantDocument}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#upload-application-document | Upload Application Document}
      */
     uploadDocument(applicationId: string, params: UploadDocumentParams, options: RequestOptions) {
@@ -121,7 +128,7 @@ export function merchants(request: Transport) {
      * @param applicationId - The ID of the application.
      * @param params - The note to add.
      * @param options - Per-request options, including the required `accessToken`.
-     * @returns Resolves to the response data as an untyped object, because the API does not document its shape.
+     * @returns Resolves to a {@link RequestResult} holding the response data as an untyped object, because the API does not document its shape, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#add-information-to-application | Add Information to Application}
      */
     addInfo(applicationId: string, params: AddInfoParams, options: BearerRequestOptions) {
@@ -144,7 +151,7 @@ export function merchants(request: Transport) {
      *
      * @param applicationId - The ID of the application.
      * @param options - Per-request options, including the required `accessToken`.
-     * @returns Resolves to the legal consent URL.
+     * @returns Resolves to a {@link RequestResult} holding the {@link LegalConsent}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#retrieve-legal-consent-url | Retrieve Legal Consent URL}
      */
     getLegalConsentUrl(applicationId: string, options: BearerRequestOptions) {
@@ -166,7 +173,7 @@ export function merchants(request: Transport) {
      *
      * @param applicationId - The ID of the application.
      * @param options - Per-request options, including the required `accessToken`.
-     * @returns Resolves to the submitted application.
+     * @returns Resolves to a {@link RequestResult} holding the submitted {@link MerchantApplication}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#submit-merchant-application | Submit Merchant Application}
      */
     submit(applicationId: string, options: BearerRequestOptions) {
@@ -188,7 +195,7 @@ export function merchants(request: Transport) {
      *
      * @param applicationId - The ID of the application.
      * @param options - Per-request options, including the required `accessToken`.
-     * @returns Resolves to the PDF bytes.
+     * @returns Resolves to a {@link RequestResult} holding the PDF bytes as an `ArrayBuffer`, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#download-agreement-pdf | Download Agreement PDF}
      */
     downloadAgreement(applicationId: string, options: BearerRequestOptions) {
@@ -210,7 +217,7 @@ export function merchants(request: Transport) {
      *
      * @param gatewayId - The ID of the merchant's payment gateway.
      * @param options - Per-request options, including the required `accessToken`.
-     * @returns Resolves to the gateway ID and its transaction security key.
+     * @returns Resolves to a {@link RequestResult} holding the {@link TransactionSecurityKey}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#generate-transaction-security-key | Generate Transaction Security Key}
      */
     generateTransactionSecurityKey(gatewayId: string, options: BearerRequestOptions) {
@@ -233,7 +240,7 @@ export function merchants(request: Transport) {
      * @param gatewayId - The ID of the merchant's payment gateway.
      * @param params - The domains to configure.
      * @param options - Per-request options, including the required `accessToken`.
-     * @returns Resolves to the domains now configured.
+     * @returns Resolves to a {@link RequestResult} holding the {@link ApplePayDomains} now configured, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#configure-nmi-apple-pay-domains | Configure NMI Apple Pay domains}
      */
     configureApplePayDomains(
@@ -259,7 +266,7 @@ export function merchants(request: Transport) {
      *
      * @param gatewayId - The ID of the merchant's payment gateway.
      * @param options - Per-request options, including the required `accessToken`.
-     * @returns Resolves to the configured domains.
+     * @returns Resolves to a {@link RequestResult} holding the configured {@link ApplePayDomains}, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#get-nmi-apple-pay-domains | Get NMI Apple Pay domains}
      */
     getApplePayDomains(gatewayId: string, options: BearerRequestOptions) {

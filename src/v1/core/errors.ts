@@ -20,10 +20,10 @@ export type YorbisError =
       type: "api";
       /** The HTTP status code of the response, such as `400`. */
       status: number;
-      /** The API's status name from the error body, such as `"BAD_REQUEST"`, when present. */
-      httpStatus?: string;
-      /** The API's error code from the response body, when present. */
-      code?: string;
+      /** The API's status name from the error body, such as `"BAD_REQUEST"`, or `null` when the body has none. */
+      httpStatus: string | null;
+      /** The API's error code from the response body, or `null` when the body has none. */
+      code: string | null;
       /** The API's error message, or the response text or status text when the body has none. */
       message: string;
       /** The response body, parsed as JSON when possible, otherwise the raw text. */
@@ -42,8 +42,8 @@ export type YorbisError =
       type: "parse";
       /** What went wrong while reading the response. */
       message: string;
-      /** The zod issues from schema validation. Absent when the body is not JSON. */
-      issues?: z.core.$ZodIssue[];
+      /** The zod issues from schema validation, or `null` when the body is not JSON. */
+      issues: z.core.$ZodIssue[] | null;
       /** The response body: parsed JSON, or the raw text when it is not JSON. */
       body: unknown;
     };
@@ -65,8 +65,8 @@ export async function apiError(response: Response): Promise<YorbisError> {
   return {
     type: "api",
     status: response.status,
-    httpStatus: fields.httpStatus,
-    code: fields.code,
+    httpStatus: fields.httpStatus ?? null,
+    code: fields.code ?? null,
     message: fields.message ?? (text || response.statusText),
     body,
   };

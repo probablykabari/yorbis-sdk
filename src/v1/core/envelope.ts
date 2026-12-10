@@ -37,7 +37,7 @@ export async function parseSuccess(
   try {
     json = JSON.parse(text);
   } catch {
-    return err({ type: "parse", message: "Response body is not JSON", body: text });
+    return err({ type: "parse", message: "Response body is not JSON", issues: null, body: text });
   }
 
   if (spec.kind === "raw") return validate(spec.schema, json, json);
@@ -48,7 +48,8 @@ export async function parseSuccess(
     return err({
       type: "api",
       status: response.status,
-      code: envelope.value.code,
+      httpStatus: null,
+      code: envelope.value.code ?? null,
       message: envelope.value.message ?? "Request failed",
       body: json,
     });

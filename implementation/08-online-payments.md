@@ -135,7 +135,7 @@ Local helpers in this phase that look shared with other tags. Phase 09 reads thi
 
 Doc gaps, schema contradictions, and unverified behavior found in this phase. Phase 10 reads this list.
 
-- No response schema in this tag lists any property under `required`. This includes the nested `data` object of `ApiResponseTransactionReport` and its `transactions` items. Under the README rule (a response field is required only when the schema lists it under `required`), every response field is optional. The public types `PaymentCharge`, `PaymentDetails`, `PaymentAction`, `TransactionReport` and `TransactionReportRecord` have only optional fields. This differs from the spec's "`total: number`", which the schema does not back.
+- No response schema in this tag lists any property under `required`. This includes the nested `data` object of `ApiResponseTransactionReport` and its `transactions` items. Under the README rule (a response field is required only when the schema lists it under `required`), every response field is optional. The public types `PaymentCharge`, `PaymentDetails`, `PaymentAction`, `TransactionReport` and `TransactionReportRecord` type every field `T | null` (phase 09). This differs from the spec's "`total: number`", which the schema does not back.
 - `PaymentCharge.status` and `PaymentAction.status` / `actionType` are parsed as strict enums. A value outside the schema enum makes the call fail with a `parse` error.
 - `PaymentDetails.status` and `actionType` have no enum in the schema. The SDK types them as `string`.
 - `void` and `refund` declare `requestBody.required: false`. The SDK always sends a JSON body; `{}` when no field is set.

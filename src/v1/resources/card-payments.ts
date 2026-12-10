@@ -1,7 +1,7 @@
 import type { createYorbis } from "../client.js";
 import type * as z from "zod/mini";
 import type { YorbisError } from "../core/errors.js";
-import type { RequestResult, Result } from "../core/result.js";
+import type { RequestResult } from "../core/result.js";
 import type { RequestOptions, Transport } from "../core/transport.js";
 import * as schemas from "./card-payments.schemas.js";
 

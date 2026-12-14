@@ -6,7 +6,7 @@ import {
   createBeneficiaryResponse,
   currencyPairsResponse,
   listBeneficiariesResponse,
-} from "./__fixtures__/beneficiaries.js";
+} from "../../testing/fixtures/beneficiaries.js";
 import type { CreateBeneficiaryParams } from "./beneficiaries.js";
 
 const options = { userGuid: "user_1" };

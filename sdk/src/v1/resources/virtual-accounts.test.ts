@@ -6,7 +6,7 @@ import {
   createVirtualAccountResponse,
   listOnrampsResponse,
   listVirtualAccountsResponse,
-} from "./__fixtures__/virtual-accounts.js";
+} from "../../testing/fixtures/virtual-accounts.js";
 
 const VIRTUAL_ACCOUNTS = "/v1/unified/stablecoin/virtual-accounts";
 const ONRAMPS = "/v1/unified/stablecoin/onramps";

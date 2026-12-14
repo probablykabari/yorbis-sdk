@@ -9,7 +9,7 @@ import {
   legalConsentResponse,
   merchantApplicationResponse,
   transactionSecurityKeyResponse,
-} from "./__fixtures__/merchants.js";
+} from "../../testing/fixtures/merchants.js";
 
 const userGuid = "user_guid_1";
 const accessToken = "token_abc";

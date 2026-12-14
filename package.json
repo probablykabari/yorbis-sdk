@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "pnpm --filter @deck/yorbis-sdk test",
-    "typecheck": "pnpm --filter @deck/yorbis-sdk typecheck",
-    "build": "pnpm --filter @deck/yorbis-sdk build",
-    "docs:dev": "pnpm --filter @deck/yorbis-sdk-docs dev",
-    "docs:build": "pnpm --filter @deck/yorbis-sdk-docs build"
+    "test": "pnpm --filter @probablykabari/yorbis-sdk test",
+    "typecheck": "pnpm --filter @probablykabari/yorbis-sdk typecheck",
+    "build": "pnpm --filter @probablykabari/yorbis-sdk build",
+    "docs:dev": "pnpm --filter docs dev",
+    "docs:build": "pnpm --filter docs build"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10"

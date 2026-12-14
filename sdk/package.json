@@ -1,5 +1,5 @@
 {
-  "name": "@deck/yorbis-sdk",
+  "name": "@probablykabari/yorbis-sdk",
   "version": "1.0.0",
   "description": "",
   "dependencies": {
@@ -24,6 +24,10 @@
     "./v1": {
       "types": "./dist/v1/index.d.ts",
       "default": "./dist/v1/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
     }
   }
 }

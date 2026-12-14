@@ -6,13 +6,13 @@ description: Install the SDK, create a client and handle results.
 ## Install
 
 ```sh
-pnpm add @deck/yorbis-sdk
+pnpm add @probablykabari/yorbis-sdk
 ```
 
 ## Create a client
 
 ```ts
-import { createYorbis } from "@deck/yorbis-sdk/v1";
+import { createYorbis } from "@probablykabari/yorbis-sdk/v1";
 
 const yorbis = createYorbis({
   clientId: process.env.YORBIS_CLIENT_ID!,
@@ -22,8 +22,7 @@ const yorbis = createYorbis({
 });
 ```
 
-`environment` is `"sandbox"` by default. Set `baseUrl` to send requests to a proxy or mock server. The client signs every request with `apiSecret` and never sends the secret.
-
+`environment` is `"sandbox"` by default. Set `baseUrl` to send requests to a proxy or mock server.
 The client groups methods by resource:
 
 | Property | Resource |

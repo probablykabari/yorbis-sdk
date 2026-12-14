@@ -10,7 +10,7 @@ import {
   refundPaymentResponse,
   transactionReportResponse,
   voidPaymentResponse,
-} from "./__fixtures__/payments.js";
+} from "../../testing/fixtures/payments.js";
 
 const options = { userGuid: "user-guid-1" };
 

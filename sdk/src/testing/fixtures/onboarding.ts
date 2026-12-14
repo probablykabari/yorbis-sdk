@@ -1,4 +1,4 @@
-import type { InitializeOnboardingParams } from "../onboarding.js";
+import type { InitializeOnboardingParams } from "../../v1/resources/onboarding.js";
 
 export const initializeIndividualRequest = {
   onboardingType: "INDIVIDUAL",

@@ -2,7 +2,7 @@ import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
 import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import { registerWebhookResponse } from "./__fixtures__/webhooks.js";
+import { registerWebhookResponse } from "../../testing/fixtures/webhooks.js";
 import type { RegisterWebhookParams } from "./webhooks.js";
 
 const options = { webhookApiKey: "whk_123" };

@@ -1,5 +1,5 @@
 {
-  "name": "@deck/yorbis-sdk-docs",
+  "name": "docs",
   "private": true,
   "type": "module",
   "scripts": {

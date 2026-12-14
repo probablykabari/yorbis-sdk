@@ -10,7 +10,7 @@ import {
   submitTransaction,
   walletBalanceFiat,
   walletBalanceStablecoin,
-} from "./__fixtures__/transactions.js";
+} from "../../testing/fixtures/transactions.js";
 
 const options = { userGuid: "user_1" };
 

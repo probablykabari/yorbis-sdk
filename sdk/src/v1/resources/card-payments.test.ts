@@ -2,7 +2,7 @@ import { HttpResponse, http } from "msw/http";
 import { describe, expect, it } from "vitest";
 import { yorbis } from "../../test-helpers/client.js";
 import { server, yorbisApi } from "../../test-helpers/server.js";
-import * as fixtures from "./__fixtures__/card-payments.js";
+import * as fixtures from "../../testing/fixtures/card-payments.js";
 
 const options = { userGuid: "user_123" };
 

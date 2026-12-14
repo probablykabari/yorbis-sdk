@@ -3,20 +3,20 @@ import { defineConfig } from "astro/config";
 import starlightTypeDoc, { typeDocSidebarGroup } from "starlight-typedoc";
 
 export default defineConfig({
-  site: "https://deckhqteam.github.io",
+  site: "https://probablykabari.github.io",
   base: "/yorbis-sdk",
   integrations: [
     starlight({
       title: "Yorbis SDK",
-      social: [{ icon: "github", label: "GitHub", href: "https://github.com/deckhqteam/yorbis-sdk" }],
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/probablykabari/yorbis-sdk" }],
       plugins: [
         starlightTypeDoc({
-          entryPoints: ["../sdk/src/v1/index.ts"],
+          entryPoints: ["../sdk/src/v1/index.ts", "../sdk/src/testing/index.ts"],
           tsconfig: "../sdk/tsconfig.build.json",
           sidebar: { label: "API reference" },
         }),
       ],
-      sidebar: [{ label: "Guides", items: ["getting-started", "behavior"] }, typeDocSidebarGroup],
+      sidebar: [{ label: "Guides", items: ["getting-started", "behavior", "testing"] }, typeDocSidebarGroup],
     }),
   ],
 });

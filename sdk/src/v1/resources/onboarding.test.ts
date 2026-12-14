@@ -10,7 +10,7 @@ import {
   initializeResponse,
   updateKycDocumentRequest,
   updateKycDocumentResponse,
-} from "./__fixtures__/onboarding.js";
+} from "../../testing/fixtures/onboarding.js";
 
 type Captured = { headers: Headers; body: unknown };
 

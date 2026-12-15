@@ -68,12 +68,26 @@ console.log(result.value);
 
 ## Retry a request
 
-Signed methods also return `requestId`, on success and on failure. To retry a failed call as the same request, pass it back as the `requestId` option:
+Methods that return a `RequestResult` also return `requestId`, on success and on failure. To retry a failed call as the same request, pass it back as the `requestId` option:
 
 ```ts
 const retry = await yorbis.beneficiaries.list({
   userGuid: "...",
   requestId: result.requestId,
+});
+```
+
+## Verify webhooks
+
+`verifyWebhook` checks the `X-Yorbis-Signature` header and returns the parsed event. Pass the raw body, not a parsed one. It throws a `WebhookVerificationError` when the delivery is not valid.
+
+```ts
+import { verifyWebhook } from "@probablykabari/yorbis-sdk/v1";
+
+app.post("/webhooks/yorbis", express.raw({ type: "application/json" }), (req, res) => {
+  const event = verifyWebhook(req.body, req.get("x-yorbis-signature"), process.env.YORBIS_WEBHOOK_API_KEY!);
+  console.log(event.eventType, event.data);
+  res.status(200).json({ received: true });
 });
 ```
 

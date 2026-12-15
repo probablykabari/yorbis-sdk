@@ -19,3 +19,9 @@ export type * from "./resources/payments.js";
 export type * from "./resources/transactions.js";
 export type * from "./resources/virtual-accounts.js";
 export type * from "./resources/webhooks.js";
+export {
+  verifyWebhook,
+  type WebhookEvent,
+  WebhookVerificationError,
+  type WebhookVerificationReason,
+} from "./verify-webhook.js";

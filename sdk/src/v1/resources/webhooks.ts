@@ -82,8 +82,7 @@ export function webhooks(request: Transport) {
      * API key that Yorbis provisions, sent as `Authorization: Bearer <webhookApiKey>`, and
      * sends no `X-User-Guid`. Makes one `POST /api/v1/unified/webhooks/register` request.
      *
-     * The SDK does not verify incoming webhook payloads. Yorbis signs them with
-     * HMAC-SHA256 in the `X-Yorbis-Signature` header, but does not document the scheme.
+     * To verify the deliveries that the endpoint receives, use {@link verifyWebhook} with the same key.
      *
      * @param params - The endpoint URL and event types to subscribe to.
      * @param options - The webhook API key for this request.

@@ -29,6 +29,31 @@ Write or update the comment in the **same edit** that adds or changes the symbol
 - **Plain, present tense.** "Returns", "Throws", "Defaults to". No "will", "simply", "just", "basically".
 - **Tag order:** summary → `@remarks` → `@typeParam` → `@param` → `@returns` → `@throws` → `@defaultValue` → `@example` → `@see` → `@deprecated` → release tag.
 
+## Voice: document this library, not Yorbis
+
+This SDK is a third-party client. The API reference on the docs site is generated from these comments, so they follow the same voice rules as the markdown docs (the `markdown-docs` skill). Its reader already uses Yorbis and reads a comment to learn what *this library* does.
+
+Keep a sentence only if it states what the library does, returns, requires or does not check. If a sentence explains *why* by pointing at the Yorbis API, its schema or its docs, keep the library fact and drop the explanation. Delete the sentence if nothing is left.
+
+| Before | After |
+|---|---|
+| Every field is `null` when the API omits it, because the API schema marks none of them as required. | Every field is `null` when the API omits it. |
+| Requires an `accessToken` in `options`; the API does not document where it comes from. | Requires an `accessToken` in `options`. |
+| The webhook API key that Yorbis provisions, separate from the HMAC credentials. | The webhook API key. |
+| The API returns this cursor but declares no cursor parameter, so the SDK method cannot request the next page. | No method accepts this cursor. |
+| Unlike the signed methods, the result carries no `requestId`. | The result carries no `requestId`. |
+
+Leave out of public comments:
+
+- How Yorbis works: its signing scheme, auth headers, retries, key provisioning. Link the Yorbis page with `@see` instead of restating it.
+- Gaps or guesses about the Yorbis docs ("not documented", "the docs do not say", "per the API example", "unverified"). Record them in `notes/upstream-api.md`.
+- "X, not Y" and "Unlike …" contrasts that frame a symbol by what it does not do, or as an exception to the rest of the SDK.
+- Internal terms ("signed methods", "HMAC methods"). Use public type and function names.
+
+Keep, because they are about the library: "`null` when the API omits it", "assigned by the API", "the API applies its own default", and what the SDK does not validate.
+
+Internal `//` comments are for maintainers with the source. They MAY state an API fact when it is the reason for the code (`// Unknown event types must still parse: the API can add types before the SDK does.`).
+
 ## Release tags
 
 Every public export carries exactly **one** release tag, as the last line of its comment. It tells consumers how stable the symbol is, and lets build tooling filter declarations.
@@ -172,4 +197,5 @@ For each public symbol you touched:
 5. Optional properties with defaults have `@defaultValue`.
 6. Exactly one release tag on each top-level export; `@deprecated` names the replacement.
 7. No JSDoc-only tags or braces types.
-8. `pnpm typecheck` still passes (a broken `{@link}` target is not a type error, so check link targets by eye).
+8. Every sentence passes "Voice: document this library, not Yorbis".
+9. `pnpm typecheck` still passes (a broken `{@link}` target is not a type error, so check link targets by eye).

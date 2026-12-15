@@ -4,3 +4,5 @@ dist
 docs/dist
 docs/.astro
 docs/src/content/docs/api
+docs/.cloudflare
+docs/cloudflare.config.ts

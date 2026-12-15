@@ -2,7 +2,7 @@
 
 A typed Node client for the Yorbis Unified Payments API.
 
-**[Read the documentation](https://probablykabari.github.io/yorbis-sdk/)**
+**[Read the documentation](https://projects.probablykabari.fyi/yorbis-sdk/)**
 
 ## Install
 
@@ -91,4 +91,4 @@ app.post("/webhooks/yorbis", express.raw({ type: "application/json" }), (req, re
 });
 ```
 
-See [How the SDK behaves](https://probablykabari.github.io/yorbis-sdk/behavior/) for `null` fields, strict enums and signing rules, and the [API reference](https://probablykabari.github.io/yorbis-sdk/api/readme/) for every method and type.
+See [How the SDK behaves](https://projects.probablykabari.fyi/yorbis-sdk/behavior/) for `null` fields, strict enums and signing rules, and the [API reference](https://projects.probablykabari.fyi/yorbis-sdk/api/readme/) for every method and type.

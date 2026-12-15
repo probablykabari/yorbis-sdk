@@ -14,7 +14,7 @@ import type { Result } from "./result.js";
  *   success envelope without `data`, and a value of a different type than the SDK expects.
  *
  * @see https://dev.unified.yorbisapp.com/docs/errors
- * @see {@link https://probablykabari.github.io/yorbis-sdk/behavior/ | How the SDK behaves}
+ * @see {@link https://projects.probablykabari.fyi/yorbis-sdk/behavior/ | How the SDK behaves}
  * @public
  */
 export type YorbisError =

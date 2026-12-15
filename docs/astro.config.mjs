@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import starlightTypeDoc, { typeDocSidebarGroup } from "starlight-typedoc";
 
 export default defineConfig({
-  site: "https://probablykabari.github.io",
+  site: "https://projects.probablykabari.fyi",
   base: "/yorbis-sdk",
   integrations: [
     starlight({

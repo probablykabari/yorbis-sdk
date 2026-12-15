@@ -33,7 +33,7 @@ export type OnboardingAddress = {
  * @public
  */
 export type KycDocument = {
-  /** Document category. The API examples use both `"identity"` and `"IDENTITY"`; the SDK sends the value unchanged. */
+  /** Document category. The SDK sends the value unchanged. */
   category: string;
   /** Document type. */
   type: string;
@@ -51,7 +51,7 @@ export type KycDocument = {
   description?: string;
   /** Base64-encoded file content or file URL. Passed through unchanged. */
   file: string;
-  /** File extension, for example `pdf`, `png` or `jpg`. At most 10 characters; the SDK does not check the length. */
+  /** File extension, for example `pdf`, `png` or `jpg`. At most 10 characters. */
   fileExtension: string;
   /** Ultimate Beneficial Owner ID, for business onboarding. */
   uboId?: string;
@@ -289,7 +289,7 @@ export type OnboardingInitialization = {
   onboardingType: string | null;
   /** Yorbis-local user GUID. Store it and pass it as `userGuid` to later KYC calls. `null` when the API omits it. */
   localUserGuid: string | null;
-  /** Yorbis-local company GUID. `null` when the API omits it. The Yorbis docs do not say whether it is set for `INDIVIDUAL` onboarding. */
+  /** Yorbis-local company GUID. `null` when the API omits it. */
   localCompanyGuid: string | null;
   /** Current onboarding status. `null` when the API omits it. */
   status: string | null;
@@ -369,7 +369,7 @@ export type UpdateKycDocumentParams = {
   hifiDocumentId: string;
   /** Base64-encoded file content, either raw or as a `data:` URL such as `data:image/png;base64,...`. Passed through unchanged. */
   file: string;
-  /** File extension, for example `pdf`, `png` or `jpg`. At most 10 characters; the SDK does not check the length. */
+  /** File extension, for example `pdf`, `png` or `jpg`. At most 10 characters. */
   fileExtension: string;
   /** Country that issued the document. */
   issuedCountry?: string;

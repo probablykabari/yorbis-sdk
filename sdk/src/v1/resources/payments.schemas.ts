@@ -221,7 +221,7 @@ export const PaymentChargeSchema = z.pipe(z.object(chargeFields), z.transform(to
  * - `orderId` — the merchant order or invoice reference.
  * - `responseText` — the processor's response message, for example `"Transaction Approved"`.
  *
- * Every field is `null` when the API omits it, because the API does not mark any as required.
+ * Every field is `null` when the API omits it.
  *
  * @public
  */
@@ -263,7 +263,7 @@ export const PaymentDetailsSchema = z.pipe(
  * - `authCode` — the processor authorization code.
  * - `orderId` — the merchant order or invoice reference.
  *
- * Every field is `null` when the API omits it, because the API does not mark any as required.
+ * Every field is `null` when the API omits it.
  *
  * @public
  */
@@ -301,7 +301,7 @@ const TransactionReportRecordSchema = z.object({
  * - `last4` — the last four digits of the card number.
  * - `firstName`, `lastName`, `email` — the customer's name and email.
  *
- * Every field is `null` when the API omits it, because the API does not mark any as required.
+ * Every field is `null` when the API omits it.
  *
  * @public
  */
@@ -323,7 +323,7 @@ export const TransactionReportSchema = z.object({
  * - `offset` — the zero-based record offset of this page, as a string.
  * - `transactions` — the transactions on this page; see {@link TransactionReportRecord}.
  *
- * Every field is `null` when the API omits it, because the API does not mark any as required.
+ * Every field is `null` when the API omits it.
  *
  * @public
  */
@@ -333,7 +333,7 @@ export type TransactionReport = z.output<typeof TransactionReportSchema>;
  * An NMI billing report, as returned by {@link createYorbis | yorbis}`.payments.billingReport`.
  *
  * @remarks
- * The API does not describe the shape of this payload, so the SDK returns it unchanged.
+ * The SDK returns this payload unchanged.
  *
  * @public
  */
@@ -343,7 +343,7 @@ export type BillingReport = Record<string, unknown>;
  * An NMI commission report, as returned by {@link createYorbis | yorbis}`.payments.commissionReport`.
  *
  * @remarks
- * The API does not describe the shape of this payload, so the SDK returns it unchanged.
+ * The SDK returns this payload unchanged.
  *
  * @public
  */
@@ -370,7 +370,7 @@ export const PaymentActionSchema = z.pipe(
  * - `actionType` — the action performed: `"sale"`, `"auth"`, `"capture"`, `"void"` or `"refund"`.
  * - `createdAt` — ISO 8601 timestamp of when the action was created.
  *
- * Every field is `null` when the API omits it, because the API does not mark any as required.
+ * Every field is `null` when the API omits it.
  *
  * @public
  */

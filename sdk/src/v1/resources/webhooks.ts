@@ -37,9 +37,9 @@ export type WebhookEventType = z.infer<typeof WebhookEventTypeSchema>;
  * @public
  */
 export type RegisterWebhookParams = {
-  /** The HTTPS URL that Yorbis sends webhook events to, at most 2048 characters. The SDK does not check the scheme or length. */
+  /** The URL that webhook events are sent to. */
   endpointUrl: string;
-  /** The event types the endpoint subscribes to. Must not be empty; the SDK does not check this. */
+  /** The event types the endpoint subscribes to. */
   eventTypes: WebhookEventType[];
 };
 
@@ -47,7 +47,7 @@ export type RegisterWebhookParams = {
  * A webhook registration as returned by {@link createYorbis | yorbis}`.webhooks.register`.
  *
  * @remarks
- * Every field is `null` when the API omits it, because the API schema marks none of them as required.
+ * Every field is `null` when the API omits it.
  *
  * Fields:
  * - `webhookId` — Assigned by the API; identifies the registration.
@@ -68,7 +68,7 @@ export type WebhookRegistration = z.infer<typeof WebhookRegistrationSchema>;
  * @public
  */
 export type WebhookRequestOptions = {
-  /** The webhook API key that Yorbis provisions, separate from the HMAC credentials. */
+  /** The webhook API key. */
   webhookApiKey: string;
 };
 
@@ -78,9 +78,7 @@ export function webhooks(request: Transport) {
      * Registers a webhook endpoint for a set of event types.
      *
      * @remarks
-     * This endpoint does not use HMAC signing. It authenticates with the separate webhook
-     * API key that Yorbis provisions, sent as `Authorization: Bearer <webhookApiKey>`, and
-     * sends no `X-User-Guid`. Makes one `POST /api/v1/unified/webhooks/register` request.
+     * Makes one `POST /api/v1/unified/webhooks/register` request.
      *
      * To verify the deliveries that the endpoint receives, use {@link verifyWebhook} with the same key.
      *
@@ -88,7 +86,7 @@ export function webhooks(request: Transport) {
      * @param options - The webhook API key for this request.
      * @returns Resolves to a {@link Result} holding the {@link WebhookRegistration} on success, or a
      * {@link YorbisError} on failure. API, network and response-parse failures are returned, not thrown.
-     * Unlike the signed methods, the result carries no `requestId`.
+     * The result carries no `requestId`.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/webhooks#register-webhook-endpoint | Register webhook endpoint}
      */
     register(params: RegisterWebhookParams, options: WebhookRequestOptions) {

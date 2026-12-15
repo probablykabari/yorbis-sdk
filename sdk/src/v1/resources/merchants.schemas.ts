@@ -311,8 +311,8 @@ export type MerchantApplicationField = {
   /** The wire name of the field, such as `fld_dba_name`. Received as `id`. */
   id: string | null;
   /**
-   * The value of the field. Received as `value`. The API schema types it as a string,
-   * so a numeric value in the response is a `parse` error.
+   * The value of the field. Received as `value`. A numeric value in the response is a
+   * `parse` error.
    */
   value: string | null;
 };

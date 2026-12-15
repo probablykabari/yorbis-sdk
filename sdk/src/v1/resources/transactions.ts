@@ -86,7 +86,7 @@ export type WalletBalance = {
     /** The number of entries in `currencies`. */
     totalCurrencies: number | null;
   } | null;
-  /** When the balance was read, in epoch milliseconds (per the API example, `1717200000000`). */
+  /** When the balance was read, in epoch milliseconds, such as `1717200000000`. */
   timestamp: number | null;
 };
 
@@ -165,9 +165,7 @@ export type SubmitTransactionParams = {
  * A submitted stablecoin payment, as returned by {@link createYorbis | yorbis}`.transactions.submit`.
  *
  * @remarks
- * Fields the API omits are `null`. `providerTransactionId` and `transferId` can
- * hold the same value. The Yorbis docs do not say whether `transferId` is set
- * for `"CRYPTO_TRANSFER"` payments.
+ * Fields the API omits are `null`.
  *
  * @public
  */
@@ -193,8 +191,7 @@ export type SubmittedTransaction = {
  * {@link createYorbis | yorbis}`.transactions.acceptOfframpQuote`.
  *
  * @remarks
- * The API schema does not declare these fields. The SDK reads them from the API
- * example, so either can be `null`.
+ * Either field can be `null`.
  *
  * @public
  */

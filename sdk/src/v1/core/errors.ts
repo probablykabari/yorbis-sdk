@@ -10,8 +10,8 @@ import type { Result } from "./result.js";
  *   `success` is `false`.
  * - `"network"` — the request did not complete because `fetch` rejected.
  * - `"parse"` — the response body is not JSON or does not match the expected schema.
- *   On a 2xx response, causes include an enum value the schema does not list, a
- *   success envelope without `data`, and a value of a different type than the schema declares.
+ *   On a 2xx response, causes include an enum value the SDK does not list, a
+ *   success envelope without `data`, and a value of a different type than the SDK expects.
  *
  * @see https://dev.unified.yorbisapp.com/docs/errors
  * @see {@link https://probablykabari.github.io/yorbis-sdk/behavior/ | How the SDK behaves}

@@ -56,7 +56,7 @@ export type ListPaymentIntentsParams = {
  * A payment intent as returned by the Card Payments endpoints.
  *
  * @remarks
- * The API marks no field as required, so every field is `null` when the API omits it.
+ * Every field is `null` when the API omits it.
  *
  * Fields:
  * - `id` — The payment intent ID, assigned by the API.
@@ -79,7 +79,7 @@ export type PaymentIntent = z.output<typeof schemas.PaymentIntent>;
  * One page of payment intents, as returned by {@link createYorbis | yorbis}`.cardPayments.listIntents`.
  *
  * @remarks
- * The API marks no field as required, so every field is `null` when the API omits it.
+ * Every field is `null` when the API omits it.
  *
  * Fields:
  * - `items` — The {@link PaymentIntent} values on this page.
@@ -95,8 +95,7 @@ export type PaymentIntentList = z.output<typeof schemas.PaymentIntentList>;
  * A stored payment method, as returned by {@link createYorbis | yorbis}`.cardPayments.getPaymentMethod`.
  *
  * @remarks
- * The API marks no field as required, so every field, nested ones included,
- * is `null` when the API omits it.
+ * Every field, nested ones included, is `null` when the API omits it.
  *
  * Fields:
  * - `id` — The payment method ID, assigned by the API.

@@ -120,13 +120,12 @@ export function merchants(request: Transport) {
      *
      * @remarks
      * Sends `POST /api/applications/{applicationId}/info`. Use it for underwriting notes
-     * or responses to reviewer requests. Requires an `accessToken` in `options`; the API
-     * does not document where it comes from.
+     * or responses to reviewer requests. Requires an `accessToken` in `options`.
      *
      * @param applicationId - The ID of the application.
      * @param params - The note to add.
      * @param options - Per-request options, including the required `accessToken`.
-     * @returns Resolves to a {@link RequestResult} holding the response data as an untyped object, because the API does not document its shape, or a {@link YorbisError}.
+     * @returns Resolves to a {@link RequestResult} holding the response data as an untyped object, or a {@link YorbisError}.
      * @see {@link https://dev.unified.yorbisapp.com/docs/api/merchant-onboarding#add-information-to-application | Add Information to Application}
      */
     addInfo(applicationId: string, params: AddInfoParams, options: BearerRequestOptions) {
@@ -145,7 +144,7 @@ export function merchants(request: Transport) {
      * @remarks
      * Sends `GET /api/applications/{applicationId}/legal-consent`. Redirect the merchant
      * to the URL to sign the agreement electronically. Requires an `accessToken` in
-     * `options`; the API does not document where it comes from.
+     * `options`.
      *
      * @param applicationId - The ID of the application.
      * @param options - Per-request options, including the required `accessToken`.
@@ -166,8 +165,7 @@ export function merchants(request: Transport) {
      *
      * @remarks
      * Sends `POST /api/applications/{applicationId}/submit`. The status changes from
-     * `draft` to `submitted`. Requires an `accessToken` in `options`; the API does not
-     * document where it comes from.
+     * `draft` to `submitted`. Requires an `accessToken` in `options`.
      *
      * @param applicationId - The ID of the application.
      * @param options - Per-request options, including the required `accessToken`.
@@ -188,8 +186,7 @@ export function merchants(request: Transport) {
      *
      * @remarks
      * Sends `GET /api/applications/{applicationId}/download-agreement`. Error responses
-     * are still parsed as JSON errors. Requires an `accessToken` in `options`; the API
-     * does not document where it comes from.
+     * are still parsed as JSON errors. Requires an `accessToken` in `options`.
      *
      * @param applicationId - The ID of the application.
      * @param options - Per-request options, including the required `accessToken`.
@@ -211,7 +208,7 @@ export function merchants(request: Transport) {
      * @remarks
      * Sends `POST /api/applications/gateway/{gatewayId}/transaction-security-key`. The key
      * authenticates direct payment transactions and initializes in-person Tap to Pay SDKs.
-     * Requires an `accessToken` in `options`; the API does not document where it comes from.
+     * Requires an `accessToken` in `options`.
      *
      * @param gatewayId - The ID of the merchant's payment gateway.
      * @param options - Per-request options, including the required `accessToken`.
@@ -233,7 +230,7 @@ export function merchants(request: Transport) {
      * @remarks
      * Sends `POST /api/applications/gateway/{gatewayId}/apple-pay/domains`. Replaces the
      * existing domain list with the provided domains. Requires an `accessToken` in
-     * `options`; the API does not document where it comes from.
+     * `options`.
      *
      * @param gatewayId - The ID of the merchant's payment gateway.
      * @param params - The domains to configure.
@@ -256,7 +253,7 @@ export function merchants(request: Transport) {
      *
      * @remarks
      * Sends `GET /api/applications/gateway/{gatewayId}/apple-pay/domains`. Requires an
-     * `accessToken` in `options`; the API does not document where it comes from.
+     * `accessToken` in `options`.
      *
      * @param gatewayId - The ID of the merchant's payment gateway.
      * @param options - Per-request options, including the required `accessToken`.

@@ -28,7 +28,7 @@ export type CreateVirtualAccountParams = {
  * Routing and account numbers for one payment rail.
  *
  * @remarks
- * The API schema marks no field as required, so every field is `null` when the API omits it.
+ * Every field is `null` when the API omits it.
  *
  * @public
  */
@@ -43,7 +43,7 @@ export type BankAccountDetails = {
  * The bank details a user deposits fiat to in order to fund a {@link VirtualAccount}.
  *
  * @remarks
- * The API schema marks no field as required, so every field is `null` when the API omits it.
+ * Every field is `null` when the API omits it.
  *
  * @public
  */
@@ -73,7 +73,7 @@ export type DepositInstructions = {
  * A virtual bank account that converts fiat deposits to a stablecoin.
  *
  * @remarks
- * The API schema marks no field as required, so every field is `null` when the API omits it.
+ * Every field is `null` when the API omits it.
  * Currency values come back lowercase, for example `"usd"` and `"usdc"`.
  *
  * Values of {@link VirtualAccount.status}:
@@ -129,7 +129,7 @@ export type CreateVirtualAccountResult = {
  * The user's virtual accounts, as returned by {@link createYorbis | yorbis}`.virtualAccounts.list`.
  *
  * @remarks
- * The API schema marks no field as required, so every field is `null` when the API omits it.
+ * Every field is `null` when the API omits it.
  *
  * @public
  */
@@ -142,8 +142,7 @@ export type VirtualAccountList = {
    * Cursor for the next page, or `null` when there are no more results.
    *
    * @remarks
-   * The API returns this cursor but declares no cursor parameter, so the SDK
-   * method cannot request the next page.
+   * No method accepts this cursor.
    */
   nextCursor: string | null;
 };
@@ -152,21 +151,20 @@ export type VirtualAccountList = {
  * The user's onramp (fiat-to-stablecoin) transactions, as returned by {@link createYorbis | yorbis}`.virtualAccounts.listOnramps`.
  *
  * @remarks
- * The API schema marks no field as required, so every field is `null` when the API omits it.
+ * Every field is `null` when the API omits it.
  *
  * @public
  */
 export type OnrampList = {
   /** Number of transactions in {@link OnrampList.records}. */
   count: number | null;
-  /** The onramp transactions. The API schema leaves them untyped, so they are returned unchanged. */
+  /** The onramp transactions, returned unchanged. */
   records: Record<string, unknown>[] | null;
   /**
    * Cursor for the next page, or `null` when there are no more results.
    *
    * @remarks
-   * The API returns this cursor but declares no cursor parameter, so the SDK
-   * method cannot request the next page.
+   * No method accepts this cursor.
    */
   nextCursor: string | null;
 };

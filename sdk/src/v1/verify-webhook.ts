@@ -5,15 +5,11 @@ import { UnknownRecord } from "./core/schemas.js";
 /**
  * A webhook event that {@link verifyWebhook} has verified and parsed.
  *
- * @remarks
- * Yorbis documents one example `data` object, for `ONRAMP.STATUS.COMPLETED`. The shape of
- * `data` for other event types is not documented, so `data` is not typed per event.
- *
  * @see {@link https://unified.yorbisapp.com/docs/webhooks/overview#inbound-payload-schema | Inbound payload schema}
  * @public
  */
 export type WebhookEvent = {
-  /** The event ID, such as `"evt_9f83a48e-…"`. Equal to the `X-Yorbis-Event-Id` header. Use it to skip duplicate deliveries. */
+  /** The event ID, such as `"evt_9f83a48e-…"`. */
   id: string;
   /**
    * The event type, such as `"ONRAMP.STATUS.COMPLETED"`. Typed as `string` rather than
@@ -78,20 +74,15 @@ const TOLERANCE_SECONDS = 300;
  * Verifies the signature of a Yorbis webhook delivery and returns the parsed event.
  *
  * @remarks
- * The `X-Yorbis-Signature` header has the form `t=<unix seconds>,v1=<hex signature>`.
- * The signature is HMAC-SHA256, keyed with the webhook API key, over `"<t>.<raw body>"`.
- * The function compares signatures in constant time, and rejects a `t` more than 300 seconds
- * from the current time to limit replays.
+ * Compares signatures in constant time. Rejects a timestamp more than 300 seconds from the
+ * current time.
  *
  * Pass the body exactly as received. A body that was parsed and serialized again fails the
  * check. With Express, read it with `express.raw({ type: "application/json" })`.
  *
- * Yorbis retries failed deliveries, so the same event can arrive more than once. Use
- * {@link WebhookEvent.id} to skip duplicates.
- *
  * @param rawBody - The request body as received, as a string or bytes.
  * @param signatureHeader - The value of the `X-Yorbis-Signature` header.
- * @param webhookApiKey - The webhook API key that Yorbis provisions. The same key authenticates `webhooks.register`.
+ * @param webhookApiKey - The webhook API key.
  * @returns The verified event.
  * @throws {@link WebhookVerificationError} When the header is absent or malformed, the timestamp
  * is outside the tolerance, the signature does not match, or the body is not a valid event.

@@ -9,9 +9,9 @@ pnpm add @probablykabari/yorbis-sdk
 import { createYorbis } from "@probablykabari/yorbis-sdk/v1";
 
 const yorbis = createYorbis({
-  clientId: "...",
-  apiKey: "...",
-  apiSecret: "...",
+  clientId: "[YORBIS CLIENT ID]",
+  apiKey: "[YORBIS API KEY]",
+  apiSecret: "[YORBIS API SECRET]",
   environment: "sandbox",
 });
 

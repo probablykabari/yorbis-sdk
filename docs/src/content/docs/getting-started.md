@@ -15,9 +15,9 @@ pnpm add @probablykabari/yorbis-sdk
 import { createYorbis } from "@probablykabari/yorbis-sdk/v1";
 
 const yorbis = createYorbis({
-  clientId: "...",
-  apiKey: "...",
-  apiSecret: "...",
+  clientId: "[YORBIS CLIENT ID]",
+  apiKey: "[YORBIS API KEY]",
+  apiSecret: "[YORBIS API SECRET]",
   environment: "sandbox",
 });
 ```
@@ -84,7 +84,7 @@ const retry = await yorbis.beneficiaries.list({
 import { verifyWebhook } from "@probablykabari/yorbis-sdk/v1";
 
 app.post("/webhooks/yorbis", express.raw({ type: "application/json" }), (req, res) => {
-  const event = verifyWebhook(req.body, req.get("x-yorbis-signature"), process.env.YORBIS_WEBHOOK_API_KEY!);
+  const event = verifyWebhook(req.body, req.get("x-yorbis-signature"), "[YORBIS WEBHOOK API KEY]");
   console.log(event.eventType, event.data);
   res.status(200).json({ received: true });
 });
